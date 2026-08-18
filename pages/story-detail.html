@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detail cerita alumni SMA Muhammadiyah 2 Yogyakarta">
+  <meta name="theme-color" content="#047857">
+  <title>Cerita Alumni - Alumni SMAMDA</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans: ['"Plus Jakarta Sans"','system-ui','sans-serif'] },
+        colors: { brand: { 50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',800:'#065f46',900:'#064e3b',950:'#022c22' }, gold: { 50:'#fffbeb',100:'#fef3c7',200:'#fde68a',300:'#fcd34d',400:'#fbbf24',500:'#f59e0b',600:'#d97706',700:'#b45309' } },
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-white text-slate-800 antialiased">
+  <div id="app"></div>
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    renderNavbar('stories');
+    const base = getBasePath();
+    const id = parseInt(new URLSearchParams(window.location.search).get('id'));
+    const story = MOCK_DATA.alumniStories.find(s => s.id === id);
+
+    if (!story) {
+      document.getElementById('app').innerHTML = `
+      <section class="pt-24 lg:pt-32 pb-20">
+        <div class="section-container text-center">
+          ${renderBreadcrumbs([{ href:'stories.html', label:'Cerita Alumni' },{ label:'Tidak Ditemukan' }])}
+          <svg class="w-24 h-24 text-slate-300 mx-auto mb-6" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"/></svg>
+          <h1 class="text-3xl font-extrabold text-slate-900 mb-3">Cerita Tidak Ditemukan</h1>
+          <p class="text-slate-500 mb-8">Cerita yang Anda cari tidak tersedia atau telah dipindahkan.</p>
+          <a href="stories.html" class="btn-primary">Kembali ke Cerita Alumni</a>
+        </div>
+      </section>`;
+      renderFooter();
+      return;
+    }
+
+    document.title = `${story.title} - Alumni SMAMDA`;
+    const paragraphs = story.content.split('\n\n').filter(p => p.trim());
+    const related = MOCK_DATA.alumniStories.filter(s => s.id !== story.id).slice(0, 3);
+    const shareUrl = encodeURIComponent(window.location.href);
+    const shareTitle = encodeURIComponent(story.title);
+
+    document.getElementById('app').innerHTML = `
+    <section class="pt-24 lg:pt-32 pb-8 bg-gradient-to-b from-emerald-50 to-white">
+      <div class="section-container">
+        ${renderBreadcrumbs([{ href:'stories.html', label:'Cerita Alumni' },{ label:story.title }])}
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 ${story.color} rounded-full flex items-center justify-center text-white text-xl font-bold shadow-md shrink-0">${story.avatar}</div>
+          <div>
+            <p class="text-sm font-semibold text-slate-900">${story.name}</p>
+            <p class="text-sm text-slate-500">Angkatan ${story.generation} &middot; ${story.profession}</p>
+          </div>
+        </div>
+        <h1 class="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight max-w-4xl mt-5">${story.title}</h1>
+      </div>
+    </section>
+
+    <article class="pb-16">
+      <div class="section-container">
+        <div class="max-w-4xl mx-auto">
+          <div class="prose-custom space-y-5">
+            ${paragraphs.map(p => `<p class="text-slate-700 leading-relaxed text-base lg:text-lg">${p}</p>`).join('')}
+          </div>
+
+          <div class="mt-10 pt-8 border-t border-slate-200">
+            <h3 class="text-sm font-semibold text-slate-900 mb-3">Bagikan Cerita Ini</h3>
+            <div class="flex flex-wrap gap-3">
+              <a href="https://www.facebook.com/sharer/sharer.php?u=${shareUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                Facebook
+              </a>
+              <a href="https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareTitle}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                X / Twitter
+              </a>
+              <a href="https://wa.me/?text=${shareTitle}%20${shareUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-green-500 text-white text-sm font-medium hover:bg-green-600 transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 1.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                WhatsApp
+              </a>
+              <button onclick="copyLink()" id="copy-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium hover:bg-slate-200 transition-colors">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9.75a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184"/></svg>
+                <span id="copy-text">Salin Link</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-10 pt-8 border-t border-slate-200">
+            <a href="stories.html" class="inline-flex items-center gap-2 text-emerald-700 font-semibold text-sm hover:gap-3 transition-all">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
+              Kembali ke Cerita Alumni
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    ${related.length > 0 ? `
+    <section class="py-12 bg-slate-50">
+      <div class="section-container">
+        <h2 class="text-2xl font-bold text-slate-900 mb-6">Cerita Lainnya</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          ${related.map(s => `
+          <a href="story-detail.html?id=${s.id}" class="card card-hover overflow-hidden group block">
+            <div class="aspect-[16/10] bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center">
+              <div class="w-16 h-16 ${s.color} rounded-full flex items-center justify-center text-white text-xl font-bold shadow-md">${s.avatar}</div>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 ${s.color} rounded-full flex items-center justify-center text-white text-xs font-bold">${s.avatar}</div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900 leading-tight">${s.name}</p>
+                  <p class="text-xs text-slate-500">Angkatan ${s.generation}</p>
+                </div>
+              </div>
+              <p class="text-xs text-emerald-700 font-medium mb-2">${s.profession}</p>
+              <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors line-clamp-2 leading-snug">${s.title}</h3>
+              <p class="text-sm text-slate-500 mt-2 line-clamp-2">${s.excerpt}</p>
+            </div>
+          </a>`).join('')}
+        </div>
+      </div>
+    </section>` : ''}`;
+
+    renderFooter();
+    initScrollAnimations();
+    Cart.updateBadge();
+  });
+
+  function copyLink() {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      const text = document.getElementById('copy-text');
+      text.textContent = 'Tersalin!';
+      setTimeout(() => { text.textContent = 'Salin Link'; }, 2000);
+    });
+  }
+  </script>
+</body>
+</html>

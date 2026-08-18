@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tentang komunitas alumni SMA Muhammadiyah 2 Yogyakarta">
+  <meta name="theme-color" content="#047857">
+  <title>Tentang Alumni - Alumni SMAMDA</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"','system-ui','sans-serif'] },
+          colors: {
+            brand: { 50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',800:'#065f46',900:'#064e3b',950:'#022c22' },
+            gold: { 50:'#fffbeb',100:'#fef3c7',200:'#fde68a',300:'#fcd34d',400:'#fbbf24',500:'#f59e0b',600:'#d97706',700:'#b45309' },
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-white text-slate-800 antialiased">
+  <div id="app"></div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const d = MOCK_DATA.aboutPage;
+      const app = document.getElementById('app');
+      renderNavbar('about');
+
+      app.innerHTML = `
+      <!-- Hero -->
+      <section class="pt-24 lg:pt-32 pb-16 bg-gradient-to-b from-emerald-50 to-white">
+        <div class="section-container">
+          <div class="max-w-3xl">
+            <span class="inline-block text-sm font-semibold text-emerald-600 mb-3">Tentang Kami</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">Komunitas Alumni<br>SMAMDA</h1>
+            <p class="mt-4 text-lg text-slate-500 leading-relaxed">Menghubungkan generasi, membangun kontribusi, dan mewariskan semangat kebaikan bagi almamater dan bangsa.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Introduction -->
+      <section class="py-16 lg:py-24">
+        <div class="section-container">
+          <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div data-animate>
+              <h2 class="section-heading">Siapa Kami?</h2>
+              <p class="mt-4 text-slate-500 leading-relaxed">Ikatan Alumni SMA Muhammadiyah 2 Yogyakarta adalah organisasi resmi yang menghimpun seluruh lulusan sekolah sejak berdiri tahun ${d.established}. Kami hadir sebagai jembatan antar generasi untuk mempererat silaturahmi, berbagi pengalaman, dan berkontribusi bagi kemajuan almamater.</p>
+              <p class="mt-4 text-slate-500 leading-relaxed">Dengan lebih dari 2.847 alumni terdaftar dari 45+ angkatan yang tersebar di 120+ kota di Indonesia, kami adalah komunitas yang hidup dan terus bertumbuh.</p>
+            </div>
+            <div class="relative" data-animate>
+              <div class="bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-3xl p-8 lg:p-12">
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="bg-white/80 backdrop-blur rounded-2xl p-5 text-center"><p class="text-3xl font-extrabold text-emerald-700">2,847</p><p class="text-sm text-slate-500 mt-1">Alumni</p></div>
+                  <div class="bg-white/80 backdrop-blur rounded-2xl p-5 text-center"><p class="text-3xl font-extrabold text-emerald-700">45+</p><p class="text-sm text-slate-500 mt-1">Angkatan</p></div>
+                  <div class="bg-white/80 backdrop-blur rounded-2xl p-5 text-center"><p class="text-3xl font-extrabold text-emerald-700">120+</p><p class="text-sm text-slate-500 mt-1">Kota</p></div>
+                  <div class="bg-white/80 backdrop-blur rounded-2xl p-5 text-center"><p class="text-3xl font-extrabold text-emerald-700">${2026 - d.established}+</p><p class="text-sm text-slate-500 mt-1">Tahun</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- History Timeline -->
+      <section class="py-16 lg:py-24 bg-slate-50">
+        <div class="section-container">
+          <div class="text-center mb-12" data-animate>
+            <span class="inline-block text-sm font-semibold text-emerald-600 mb-3">Sejarah</span>
+            <h2 class="section-heading">Perjalanan Kami</h2>
+          </div>
+          <div class="max-w-3xl mx-auto">
+            ${d.history.map((h,i) => `
+            <div class="flex gap-6 ${i < d.history.length-1 ? 'pb-10' : ''}" data-animate>
+              <div class="flex flex-col items-center">
+                <div class="w-12 h-12 bg-emerald-700 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0">${h.year.slice(-2)}</div>
+                ${i < d.history.length-1 ? '<div class="w-0.5 flex-1 bg-emerald-200 mt-2"></div>' : ''}
+              </div>
+              <div class="pb-2">
+                <p class="text-sm font-semibold text-emerald-600">${h.year}</p>
+                <h3 class="font-bold text-slate-900 mt-1">${h.title}</h3>
+                <p class="text-sm text-slate-500 mt-1 leading-relaxed">${h.desc}</p>
+              </div>
+            </div>`).join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- Vision & Mission -->
+      <section class="py-16 lg:py-24">
+        <div class="section-container">
+          <div class="grid lg:grid-cols-2 gap-12">
+            <div data-animate>
+              <span class="inline-block text-sm font-semibold text-emerald-600 mb-3">Visi</span>
+              <h2 class="section-heading">Visi Kami</h2>
+              <p class="mt-4 text-slate-500 leading-relaxed text-lg">${d.vision}</p>
+            </div>
+            <div data-animate>
+              <span class="inline-block text-sm font-semibold text-emerald-600 mb-3">Misi</span>
+              <h2 class="section-heading">Misi Kami</h2>
+              <div class="mt-6 space-y-4">
+                ${d.mission.map((m,i) => `
+                <div class="flex items-start gap-4">
+                  <div class="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center shrink-0 mt-0.5"><span class="text-emerald-700 font-bold text-sm">${i+1}</span></div>
+                  <p class="text-slate-600 leading-relaxed">${m}</p>
+                </div>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Values -->
+      <section class="py-16 lg:py-24 bg-slate-50">
+        <div class="section-container">
+          <div class="text-center mb-12" data-animate>
+            <span class="inline-block text-sm font-semibold text-emerald-600 mb-3">Nilai Kami</span>
+            <h2 class="section-heading">Prinsip yang Kami Junjung</h2>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            ${d.values.map(v => `
+            <div class="card p-6 text-center" data-animate>
+              <div class="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <svg class="w-7 h-7 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  ${v.icon==='users' ? '<path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/>' :
+                    v.icon==='heart' ? '<path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/>' :
+                    '<path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 0 0-2.455 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"/>'}
+                </svg>
+              </div>
+              <h3 class="font-bold text-slate-900">${v.title}</h3>
+              <p class="text-sm text-slate-500 mt-2">${v.desc}</p>
+            </div>`).join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- Leadership -->
+      <section class="py-16 lg:py-24">
+        <div class="section-container">
+          <div class="text-center mb-12" data-animate>
+            <span class="inline-block text-sm font-semibold text-emerald-600 mb-3">Kepengurusan</span>
+            <h2 class="section-heading">Struktur Organisasi</h2>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            ${d.leadership.map((l,i) => `
+            <div class="card p-6 text-center" data-animate>
+              <div class="w-16 h-16 rounded-full ${i===0?'bg-emerald-600':i<3?'bg-sky-600':'bg-slate-400'} flex items-center justify-center text-white font-bold text-lg mx-auto">${l.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</div>
+              <h3 class="font-bold text-slate-900 mt-4">${l.name}</h3>
+              <p class="text-sm text-emerald-600 font-medium">${l.role}</p>
+              <p class="text-xs text-slate-500 mt-1">Angkatan ${l.generation}</p>
+            </div>`).join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="py-16 lg:py-24 bg-emerald-700">
+        <div class="section-container text-center">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-white">Bergabunglah dengan Kami</h2>
+          <p class="mt-4 text-emerald-100 text-lg max-w-2xl mx-auto">Daftarkan diri Anda sebagai alumni terdaftar dan dapatkan akses ke seluruh fitur platform.</p>
+          <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="register.html" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-emerald-700 font-bold rounded-xl hover:bg-emerald-50 transition-all text-lg">Daftar Sekarang</a>
+            <a href="alumni.html" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald-600/50 text-white font-bold rounded-xl border border-emerald-500/30 hover:bg-emerald-600 transition-all text-lg">Lihat Direktori</a>
+          </div>
+        </div>
+      </section>
+      `;
+
+      renderFooter();
+      initScrollAnimations();
+      Cart.updateBadge();
+    });
+  </script>
+</body>
+</html>

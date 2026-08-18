@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Checkout pembayaran merchandise alumni SMAMDA">
+  <meta name="theme-color" content="#047857">
+  <title>Checkout - Alumni SMAMDA</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans: ['"Plus Jakarta Sans"','system-ui','sans-serif'] },
+        colors: { brand: { 50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',800:'#065f46',900:'#064e3b',950:'#022c22' }, gold: { 50:'#fffbeb',100:'#fef3c7',200:'#fde68a',300:'#fcd34d',400:'#fbbf24',500:'#f59e0b',600:'#d97706',700:'#b45309' } },
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-white text-slate-800 antialiased">
+  <div id="app"></div>
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    renderNavbar('merchandise');
+    const base = getBasePath();
+    const items = Cart.getAll();
+
+    if (items.length === 0) {
+      document.getElementById('app').innerHTML = `
+      <section class="pt-24 lg:pt-32 pb-8 bg-gradient-to-b from-emerald-50 to-white">
+        <div class="section-container">
+          ${renderBreadcrumbs([{ href:'merchandise.html', label:'Merchandise' }, { label:'Checkout' }])}
+        </div>
+      </section>
+      <section class="py-16">
+        <div class="section-container text-center">
+          <div class="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-5">
+            <svg class="w-10 h-10 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Keranjang Kosong</h3>
+          <p class="text-slate-500 mt-2 max-w-sm mx-auto">Tidak ada produk untuk checkout. Tambahkan merchandise terlebih dahulu.</p>
+          <a href="merchandise.html" class="btn-primary btn-lg mt-6 inline-flex">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121 0 2.09-.773 2.34-1.872l1.836-7.908M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75-3a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
+            Lihat Merchandise
+          </a>
+        </div>
+      </section>`;
+      renderFooter();
+      return;
+    }
+
+    const categoryGradients = {
+      'Apparel': 'from-emerald-400 to-teal-500',
+      'Accessories': 'from-sky-400 to-blue-500',
+      'Souvenir': 'from-amber-400 to-orange-500'
+    };
+
+    function getGradient(category) {
+      return categoryGradients[category] || 'from-slate-400 to-slate-500';
+    }
+
+    const shippingOptions = [
+      { id:'regular', label:'Regular', desc:'3-5 hari kerja', price:15000 },
+      { id:'express', label:'Express', desc:'1-2 hari kerja', price:30000 },
+      { id:'sameday', label:'Same Day', desc:'Hari ini juga', price:50000 }
+    ];
+
+    const paymentMethods = [
+      { id:'bca', label:'Bank Transfer', bank:'BCA', icon:'🏦' },
+      { id:'mandiri', label:'Bank Transfer', bank:'Mandiri', icon:'🏦' },
+      { id:'gopay', label:'E-Wallet', bank:'GoPay', icon:'💳' },
+      { id:'ovo', label:'E-Wallet', bank:'OVO', icon:'💳' }
+    ];
+
+    let selectedShipping = 'regular';
+    let selectedPayment = 'bca';
+
+    function getShippingCost() {
+      return shippingOptions.find(o => o.id === selectedShipping).price;
+    }
+
+    function render() {
+      const subtotal = Cart.getTotal();
+      const shippingCost = getShippingCost();
+      const total = subtotal + shippingCost;
+
+      document.getElementById('app').innerHTML = `
+      <section class="pt-24 lg:pt-32 pb-8 bg-gradient-to-b from-emerald-50 to-white">
+        <div class="section-container">
+          ${renderBreadcrumbs([{ href:'merchandise.html', label:'Merchandise' }, { href:'cart.html', label:'Keranjang' }, { label:'Checkout' }])}
+          <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900">Checkout</h1>
+          <p class="mt-2 text-slate-500">Lengkapi informasi untuk menyelesaikan pesananmu.</p>
+        </div>
+      </section>
+
+      <section class="py-8 lg:py-12">
+        <div class="section-container">
+          <form id="checkout-form" class="grid grid-cols-1 lg:grid-cols-3 gap-8" onsubmit="return false">
+            <div class="lg:col-span-2 space-y-6">
+              <div class="card p-6">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                  <span class="w-7 h-7 bg-emerald-700 text-white text-xs font-bold rounded-full flex items-center justify-center">1</span>
+                  Informasi Pelanggan
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="sm:col-span-2">
+                    <label class="input-label" for="cust-name">Nama Lengkap <span class="text-rose-500">*</span></label>
+                    <input type="text" id="cust-name" class="input-field" placeholder="Masukkan nama lengkap" required>
+                  </div>
+                  <div>
+                    <label class="input-label" for="cust-email">Email <span class="text-rose-500">*</span></label>
+                    <input type="email" id="cust-email" class="input-field" placeholder="email@contoh.com" required>
+                  </div>
+                  <div>
+                    <label class="input-label" for="cust-phone">Nomor Telepon <span class="text-rose-500">*</span></label>
+                    <input type="tel" id="cust-phone" class="input-field" placeholder="08xxxxxxxxxx" required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card p-6">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                  <span class="w-7 h-7 bg-emerald-700 text-white text-xs font-bold rounded-full flex items-center justify-center">2</span>
+                  Alamat Pengiriman
+                </h3>
+                <div class="space-y-4">
+                  <div>
+                    <label class="input-label" for="ship-address">Alamat Lengkap <span class="text-rose-500">*</span></label>
+                    <textarea id="ship-address" rows="3" class="input-field" placeholder="Jalan, nomor rumah, RT/RW, kelurahan" required></textarea>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                      <label class="input-label" for="ship-city">Kota <span class="text-rose-500">*</span></label>
+                      <input type="text" id="ship-city" class="input-field" placeholder="Contoh: Yogyakarta" required>
+                    </div>
+                    <div>
+                      <label class="input-label" for="ship-province">Provinsi <span class="text-rose-500">*</span></label>
+                      <input type="text" id="ship-province" class="input-field" placeholder="Contoh: DI Yogyakarta" required>
+                    </div>
+                    <div>
+                      <label class="input-label" for="ship-postal">Kode Pos <span class="text-rose-500">*</span></label>
+                      <input type="text" id="ship-postal" class="input-field" placeholder="55281" required>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card p-6">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                  <span class="w-7 h-7 bg-emerald-700 text-white text-xs font-bold rounded-full flex items-center justify-center">3</span>
+                  Metode Pengiriman
+                </h3>
+                <div class="space-y-3">
+                  ${shippingOptions.map(opt => `
+                    <label class="flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-all ${opt.id === selectedShipping ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200 hover:border-slate-300'}" id="ship-option-${opt.id}">
+                      <input type="radio" name="shipping" value="${opt.id}" ${opt.id === selectedShipping ? 'checked' : ''} class="w-4 h-4 text-emerald-600 focus:ring-emerald-500" onchange="selectShipping('${opt.id}')">
+                      <div class="flex-1">
+                        <span class="font-semibold text-slate-900">${opt.label}</span>
+                        <span class="text-sm text-slate-500 ml-2">${opt.desc}</span>
+                      </div>
+                      <span class="font-bold text-slate-900">${formatCurrency(opt.price)}</span>
+                    </label>`).join('')}
+                </div>
+              </div>
+
+              <div class="card p-6">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                  <span class="w-7 h-7 bg-emerald-700 text-white text-xs font-bold rounded-full flex items-center justify-center">4</span>
+                  Metode Pembayaran
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  ${paymentMethods.map(pm => `
+                    <label class="flex items-center gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${pm.id === selectedPayment ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200 hover:border-slate-300'}" id="pay-option-${pm.id}">
+                      <input type="radio" name="payment" value="${pm.id}" ${pm.id === selectedPayment ? 'checked' : ''} class="w-4 h-4 text-emerald-600 focus:ring-emerald-500" onchange="selectPayment('${pm.id}')">
+                      <span class="text-xl">${pm.icon}</span>
+                      <div>
+                        <span class="font-semibold text-slate-900 text-sm">${pm.label}</span>
+                        <p class="text-xs text-slate-500">${pm.bank}</p>
+                      </div>
+                    </label>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-1">
+              <div class="card p-6 sticky top-24">
+                <h3 class="text-lg font-bold text-slate-900 mb-5">Ringkasan Pesanan</h3>
+                <div class="space-y-4 mb-5 max-h-64 overflow-y-auto pr-1">
+                  ${items.map(item => `
+                    <div class="flex items-center gap-3">
+                      <div class="w-12 h-12 rounded-lg bg-gradient-to-br ${getGradient(item.category)} flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5 text-white/25" fill="none" viewBox="0 0 24 24" stroke-width="0.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/></svg>
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-slate-900 line-clamp-1">${item.name}</p>
+                        <p class="text-xs text-slate-500">x${item.qty}</p>
+                      </div>
+                      <span class="text-sm font-semibold text-slate-900 shrink-0">${formatCurrency(item.price * item.qty)}</span>
+                    </div>`).join('')}
+                </div>
+                <div class="space-y-3 text-sm border-t border-slate-200 pt-4">
+                  <div class="flex justify-between text-slate-600">
+                    <span>Subtotal (${Cart.getCount()} item)</span>
+                    <span class="font-medium text-slate-900">${formatCurrency(subtotal)}</span>
+                  </div>
+                  <div class="flex justify-between text-slate-600">
+                    <span>Pengiriman (${shippingOptions.find(o => o.id === selectedShipping).label})</span>
+                    <span class="font-medium text-slate-900">${formatCurrency(shippingCost)}</span>
+                  </div>
+                  <div class="border-t border-slate-200 pt-3 flex justify-between">
+                    <span class="font-bold text-slate-900">Total</span>
+                    <span class="font-bold text-lg text-emerald-700">${formatCurrency(total)}</span>
+                  </div>
+                </div>
+                <button type="submit" onclick="handleCheckout()" class="btn-primary btn-lg w-full mt-6 text-center">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg>
+                  Bayar Sekarang
+                </button>
+                <p class="text-xs text-slate-400 text-center mt-3">Simulasi pembayaran — tidak ada transaksi nyata</p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>`;
+
+      renderFooter();
+      Cart.updateBadge();
+    }
+
+    window.selectShipping = (id) => {
+      selectedShipping = id;
+      render();
+    };
+
+    window.selectPayment = (id) => {
+      selectedPayment = id;
+      render();
+    };
+
+    window.handleCheckout = () => {
+      const form = document.getElementById('checkout-form');
+      const requiredFields = form.querySelectorAll('[required]');
+      let allValid = true;
+
+      requiredFields.forEach(field => {
+        if (!field.value.trim()) {
+          allValid = false;
+          field.classList.add('border-rose-400', 'focus:border-rose-500', 'focus:ring-rose-500/20');
+          field.classList.remove('border-slate-300');
+        } else {
+          field.classList.remove('border-rose-400', 'focus:border-rose-500', 'focus:ring-rose-500/20');
+          field.classList.add('border-slate-300');
+        }
+      });
+
+      if (!allValid) {
+        showToast('Mohon lengkapi semua kolom yang diperlukan', 'error');
+        return;
+      }
+
+      showToast('Pesanan berhasil! Simulasi pembayaran. (Mock)');
+      setTimeout(() => {
+        Cart.clear();
+        window.location.href = 'cart.html';
+      }, 2000);
+    };
+
+    render();
+  });
+  </script>
+</body>
+</html>
