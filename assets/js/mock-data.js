@@ -122,16 +122,24 @@ const MOCK_DATA = {
   cart: [],
 
   aboutPage: {
-    established: 1978,
+    established: 1950,
+    schoolName: "SMA Muhammadiyah 2 Yogyakarta",
+    nickname: "Muha",
+    address: "Jl. Kapas No. 7, Semaki, Umbulharjo, Kota Yogyakarta, DIY",
+    phone: "(0274) 540937",
+    tagline: "Rintisan Sekolah Adiwiyata",
+    adiwiyataSlogan: "Hijaukan Sekolahku, Selamatkan Bumiku",
+    schoolHistory: "SMA Muhammadiyah 2 Yogyakarta telah ikut berjuang dan berpartisipasi dalam merebut dan mengisi kemerdekaan Negara Republik Indonesia dengan berbagai cara, salah satu cara yang ditempuh adalah dengan mendirikan tempat-tempat belajar bagi tunas-tunas Bangsa. SMA Muhammadiyah 2 Yogyakarta adalah salah satu bentuk perjuangan Muhammadiyah dalam dunia pendidikan tersebut. Berdiri sejak tanggal 2 Oktober 1950 di Jalan Kauman Nomor 44 rumah Bapak H. Syarbini dengan dua kelas satu, jurusan A (Sastra) dan B (Ilmu Pasti).",
+    schoolHistoryNote: "Pada tanggal 8 Januari 1976, SMA Muhammadiyah 2 Yogyakarta mulai menempati gedung baru di Jl. Kapas No. 7 Semaki, Yogyakarta, hingga saat ini.",
     history: [
-      { year:"1978", title:"Pendirian Sekolah", desc:"SMA Muhammadiyah 2 Yogyakarta didirikan oleh Pimpinan Cabang Muhammadiyah Danurejan dengan nama awal SMA Muhammadiyah 4 Yogyakarta." },
-      { year:"1985", title:"Perubahan Nama", desc:"Berganti nama menjadi SMA Muhammadiyah 2 Yogyakarta sesuai keputusan Pimpinan Pusat Muhammadiyah." },
-      { year:"1995", title:"Aliansi Alumni Pertama", desc:"Para lulusan mulai membentuk jaringan informal yang kemudian menjadi cikal bakal organisasi alumni." },
-      { year:"2005", title:"Organisasi Alumni Resmi", desc:"Pembentukan pengurus resmi Ikatan Alumni SMA Muhammadiyah 2 Yogyakarta dengan AD/ART." },
-      { year:"2015", title:"Platform Digital", desc:"Peluncuran website dan media sosial resmi untuk mempererat jaringan alumni lintas generasi." },
-      { year:"2026", title:"Alumni Center", desc:"Pembangunan gedung Alumni Center sebagai pusat kegiatan dan tempat berkumpul seluruh alumni." },
+      { year:"1950", title:"Pendirian Sekolah", desc:"SMA Muhammadiyah 2 Yogyakarta didirikan pada tanggal 2 Oktober 1950 di Jalan Kauman Nomor 44, Yogyakarta." },
+      { year:"1976", title:"Pindah Gedung", desc:"Sekolah menempati gedung baru di Jl. Kapas No. 7 Semaki, Yogyakarta, yang menjadi lokasi hingga saat ini." },
+      { year:"1995", title:"Aliansi Alumni Pertama", desc:"Para lulusan mulai membentuk jaringan informal yang kemudian menjadi cikal bakal organisasi alumni. (Data Contoh)" },
+      { year:"2005", title:"Organisasi Alumni Resmi", desc:"Pembentukan pengurus resmi Ikatan Alumni SMA Muhammadiyah 2 Yogyakarta dengan AD/ART. (Data Contoh)" },
+      { year:"2015", title:"Platform Digital", desc:"Peluncuran website dan media sosial resmi untuk mempererat jaringan alumni lintas generasi. (Data Contoh)" },
+      { year:"2026", title:"Alumni Center", desc:"Pembangunan gedung Alumni Center sebagai pusat kegiatan dan tempat berkumpul seluruh alumni. (Data Contoh)" },
     ],
-    vision: "Mewujudkan komunitas alumni SMA Muhammadiyah 2 Yogyakarta yang aktif, peduli, dan berkontribusi positif bagi almamater, sesama, dan bangsa.",
+    vision: "Data visi resmi sekolah belum tersedia di website. Visi komunitas alumni: Mewujudkan komunitas alumni SMA Muhammadiyah 2 Yogyakarta yang aktif, peduli, dan berkontribusi positif bagi almamater, sesama, dan bangsa.",
     mission: [
       "Mempererat silaturahmi dan kebersamaan seluruh alumni lintas generasi",
       "Mendukung kemajuan pendidikan di SMA Muhammadiyah 2 Yogyakarta",
@@ -146,12 +154,9 @@ const MOCK_DATA = {
       { title:"Inovasi", desc:"Terus berinovasi untuk kemajuan bersama.", icon:"lightbulb" },
     ],
     leadership: [
-      { name:"Dr. H. Suyanto, M.Pd.", role:"Ketua Umum", generation:"1988" },
-      { name:"Ir. Widyatmoko, M.T.", role:"Sekretaris", generation:"1992" },
-      { name:"Dra. Hj. Siti Aminah, M.M.", role:"Bendahara", generation:"1990" },
-      { name:"Dr. Ahmad Fauzi, M.Kes", role:"Ketua Bidang Kesehatan", generation:"1998" },
-      { name:"Siti Nurhaliza, S.T., M.T.", role:"Ketua Bidang Teknologi", generation:"2002" },
-      { name:"Budi Santoso, S.Pd.", role:"Ketua Bidang Pendidikan", generation:"2000" },
+      { name:"Data Contoh", role:"Ketua Umum", generation:"-" },
+      { name:"Data Contoh", role:"Sekretaris", generation:"-" },
+      { name:"Data Contoh", role:"Bendahara", generation:"-" },
     ]
   },
 };

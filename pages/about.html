@@ -42,8 +42,12 @@
         <div class="section-container">
           <div class="max-w-3xl">
             <span class="inline-block text-sm font-semibold text-emerald-600 mb-3">Tentang Kami</span>
-            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">Komunitas Alumni<br>SMAMDA</h1>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">Komunitas Alumni<br>${d.schoolName}</h1>
             <p class="mt-4 text-lg text-slate-500 leading-relaxed">Menghubungkan generasi, membangun kontribusi, dan mewariskan semangat kebaikan bagi almamater dan bangsa.</p>
+            <div class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 bg-amber-50 border border-amber-200 rounded-lg">
+              <svg class="w-4 h-4 text-amber-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"/></svg>
+              <span class="text-xs font-medium text-amber-700">Bagian dari data ini masih merupakan data contoh untuk prototype</span>
+            </div>
           </div>
         </div>
       </section>
@@ -53,18 +57,25 @@
         <div class="section-container">
           <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div data-animate>
-              <h2 class="section-heading">Siapa Kami?</h2>
-              <p class="mt-4 text-slate-500 leading-relaxed">Ikatan Alumni SMA Muhammadiyah 2 Yogyakarta adalah organisasi resmi yang menghimpun seluruh lulusan sekolah sejak berdiri tahun ${d.established}. Kami hadir sebagai jembatan antar generasi untuk mempererat silaturahmi, berbagi pengalaman, dan berkontribusi bagi kemajuan almamater.</p>
-              <p class="mt-4 text-slate-500 leading-relaxed">Dengan lebih dari 2.847 alumni terdaftar dari 45+ angkatan yang tersebar di 120+ kota di Indonesia, kami adalah komunitas yang hidup dan terus bertumbuh.</p>
+              <h2 class="section-heading">Tentang ${d.schoolName}</h2>
+              <p class="mt-4 text-slate-500 leading-relaxed">${d.schoolHistory}</p>
+              <p class="mt-4 text-slate-500 leading-relaxed">${d.schoolHistoryNote}</p>
+              <div class="mt-6 p-4 bg-slate-50 rounded-xl border border-slate-200">
+                <p class="text-sm text-slate-600"><span class="font-semibold">Alamat:</span> ${d.address}</p>
+                <p class="text-sm text-slate-600 mt-1"><span class="font-semibold">Telepon:</span> ${d.phone}</p>
+                <p class="text-sm text-slate-600 mt-1"><span class="font-semibold">Tagline:</span> ${d.tagline} — "${d.adiwiyataSlogan}"</p>
+              </div>
+              <p class="mt-4 text-sm text-slate-400 italic">Sumber: <a href="https://smamuhammadiyah2yk.sch.id/" target="_blank" class="text-emerald-600 hover:underline">smamuhammadiyah2yk.sch.id</a></p>
             </div>
             <div class="relative" data-animate>
               <div class="bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-3xl p-8 lg:p-12">
                 <div class="grid grid-cols-2 gap-4">
-                  <div class="bg-white/80 backdrop-blur rounded-2xl p-5 text-center"><p class="text-3xl font-extrabold text-emerald-700">2,847</p><p class="text-sm text-slate-500 mt-1">Alumni</p></div>
-                  <div class="bg-white/80 backdrop-blur rounded-2xl p-5 text-center"><p class="text-3xl font-extrabold text-emerald-700">45+</p><p class="text-sm text-slate-500 mt-1">Angkatan</p></div>
-                  <div class="bg-white/80 backdrop-blur rounded-2xl p-5 text-center"><p class="text-3xl font-extrabold text-emerald-700">120+</p><p class="text-sm text-slate-500 mt-1">Kota</p></div>
-                  <div class="bg-white/80 backdrop-blur rounded-2xl p-5 text-center"><p class="text-3xl font-extrabold text-emerald-700">${2026 - d.established}+</p><p class="text-sm text-slate-500 mt-1">Tahun</p></div>
+                  <div class="bg-white/80 backdrop-blur rounded-2xl p-5 text-center"><p class="text-3xl font-extrabold text-emerald-700">1950</p><p class="text-sm text-slate-500 mt-1">Tahun Berdiri</p></div>
+                  <div class="bg-white/80 backdrop-blur rounded-2xl p-5 text-center"><p class="text-3xl font-extrabold text-emerald-700">75+</p><p class="text-sm text-slate-500 mt-1">Tahun Berkiprah</p></div>
+                  <div class="bg-white/80 backdrop-blur rounded-2xl p-5 text-center"><p class="text-3xl font-extrabold text-emerald-700">Adiwiyata</p><p class="text-sm text-slate-500 mt-1">Sekolah Hijau</p></div>
+                  <div class="bg-white/80 backdrop-blur rounded-2xl p-5 text-center"><p class="text-3xl font-extrabold text-emerald-700">Muha</p><p class="text-sm text-slate-500 mt-1">Nama Panggilan</p></div>
                 </div>
+                <p class="text-center text-xs text-slate-400 mt-4">Data di atas bersumber dari website resmi sekolah</p>
               </div>
             </div>
           </div>
@@ -76,7 +87,8 @@
         <div class="section-container">
           <div class="text-center mb-12" data-animate>
             <span class="inline-block text-sm font-semibold text-emerald-600 mb-3">Sejarah</span>
-            <h2 class="section-heading">Perjalanan Kami</h2>
+            <h2 class="section-heading">Sejarah Sekolah</h2>
+            <p class="section-subheading mx-auto">Berdasarkan informasi dari website resmi sekolah.</p>
           </div>
           <div class="max-w-3xl mx-auto">
             ${d.history.map((h,i) => `
@@ -149,6 +161,7 @@
           <div class="text-center mb-12" data-animate>
             <span class="inline-block text-sm font-semibold text-emerald-600 mb-3">Kepengurusan</span>
             <h2 class="section-heading">Struktur Organisasi</h2>
+            <p class="section-subheading mx-auto text-amber-600 font-medium">Data contoh — Belum dikonfirmasi</p>
           </div>
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
             ${d.leadership.map((l,i) => `
