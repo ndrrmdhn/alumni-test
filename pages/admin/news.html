@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#047857">
+  <title>Berita & Artikel - Admin IKAMUHA</title>
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            brand: { 50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',800:'#065f46',900:'#064e3b',950:'#022c22' },
+            gold: { 50:'#fffbeb',100:'#fef3c7',200:'#fde68a',300:'#fcd34d',400:'#fbbf24',500:'#f59e0b',600:'#d97706',700:'#b45309' },
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <div id="admin-layout" class="min-h-screen"></div>
+  <script src="../../assets/js/mock-data.js"></script>
+  <script src="../../assets/js/cart.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script src="../../assets/js/admin.js"></script>
+  <script>
+    let newsCurrentPage = 1;
+    const newsPerPage = 8;
+
+    function getFilteredNews() {
+      let data = [...ADMIN_DATA.adminNews];
+      const search = (document.getElementById('news-search')?.value || '').toLowerCase();
+      const statusFilter = document.getElementById('news-status-filter')?.value || '';
+      const categoryFilter = document.getElementById('news-category-filter')?.value || '';
+      if (search) data = data.filter(n => n.title.toLowerCase().includes(search) || n.author.toLowerCase().includes(search));
+      if (statusFilter) data = data.filter(n => n.status === statusFilter);
+      if (categoryFilter) data = data.filter(n => n.category === categoryFilter);
+      return data;
+    }
+
+    function renderNewsTable() {
+      const data = getFilteredNews();
+      const totalPages = Math.ceil(data.length / newsPerPage);
+      if (newsCurrentPage > totalPages) newsCurrentPage = 1;
+      const start = (newsCurrentPage - 1) * newsPerPage;
+      const paged = data.slice(start, start + newsPerPage);
+      const container = document.getElementById('news-table-body');
+      const pagContainer = document.getElementById('news-pagination');
+      if (!paged.length) {
+        container.innerHTML = `<tr><td colspan="7" class="text-center py-12 text-slate-500">Tidak ada berita ditemukan.</td></tr>`;
+        pagContainer.innerHTML = '';
+        return;
+      }
+      container.innerHTML = paged.map(n => `
+        <tr>
+          <td><span class="font-bold text-slate-900">${n.title}</span></td>
+          <td><span class="text-xs font-medium px-2 py-1 bg-brand-50 text-brand-700 rounded-full">${n.category}</span></td>
+          <td class="text-sm">${n.author}</td>
+          <td class="text-sm">${formatDate(n.date)}</td>
+          <td>${statusBadge(n.status)}</td>
+          <td>
+            <div class="flex items-center gap-1.5 text-sm text-slate-500">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+              ${n.views.toLocaleString()}
+            </div>
+          </td>
+          <td>
+            <div class="flex items-center gap-1">
+              <button onclick="previewNews(${n.id})" class="p-1.5 rounded-lg hover:bg-slate-100 transition-colors" title="Preview">
+                <svg class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+              </button>
+              <button onclick="editNews(${n.id})" class="p-1.5 rounded-lg hover:bg-slate-100 transition-colors" title="Edit">
+                <svg class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"/></svg>
+              </button>
+              <button onclick="deleteNews(${n.id}, '${n.title.replace(/'/g,"\\'")}')" class="p-1.5 rounded-lg hover:bg-rose-50 transition-colors" title="Hapus">
+                <svg class="w-4 h-4 text-rose-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"/></svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+      pagContainer.innerHTML = renderAdminPagination(newsCurrentPage, totalPages, 'goToNewsPage');
+    }
+
+    function goToNewsPage(page) { newsCurrentPage = page; renderNewsTable(); }
+
+    function formatDate(d) {
+      const dt = new Date(d);
+      return dt.toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' });
+    }
+
+    function previewNews(id) {
+      const n = MOCK_DATA.news.find(x => x.id === id) || ADMIN_DATA.adminNews.find(x => x.id === id);
+      if (!n) { showAdminToast('Data berita tidak ditemukan.', 'info'); return; }
+      const body = `
+        <div class="space-y-4">
+          <div class="bg-gradient-to-br from-brand-500 to-brand-700 h-48 rounded-xl flex items-center justify-center">
+            <span class="text-white/60 text-sm font-medium">Gambar Artikel</span>
+          </div>
+          <h2 class="text-xl font-bold text-slate-900">${n.title}</h2>
+          <div class="flex items-center gap-3 text-sm text-slate-500">
+            <span>${n.category || 'Umum'}</span>
+            <span>•</span>
+            <span>${n.author || 'Admin'}</span>
+            <span>•</span>
+            <span>${formatDate(n.date)}</span>
+          </div>
+          <div class="prose prose-sm text-slate-700 whitespace-pre-line">${n.content || n.excerpt || 'Konten tidak tersedia dalam mode pratinjau data contoh.'}</div>
+        </div>`;
+      showModal('Pratinjau Berita', body, `<button onclick="hideModal()" class="px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">Tutup</button>`, 'lg');
+    }
+
+    function showNewsForm(id) {
+      const news = id ? ADMIN_DATA.adminNews.find(n => n.id === id) : null;
+      const title = news ? 'Edit Berita' : 'Tambah Berita';
+      const categories = ["Prestasi","Pengumuman","Donasi","Kegiatan","Informasi"];
+      const body = `
+        <form id="news-form" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Judul</label>
+            <input type="text" id="nf-title" value="${news ? news.title : ''}" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="Judul berita">
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Kategori</label>
+              <select id="nf-category" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                ${categories.map(c => `<option value="${c}" ${news && news.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Status</label>
+              <select id="nf-status" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                <option value="draft" ${news && news.status === 'draft' ? 'selected' : ''}>Draft</option>
+                <option value="published" ${news && news.status === 'published' ? 'selected' : ''}>Dipublikasikan</option>
+                <option value="archived" ${news && news.status === 'archived' ? 'selected' : ''}>Diarsipkan</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Penulis</label>
+            <input type="text" id="nf-author" value="${news ? news.author : 'Admin Alumni'}" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Konten</label>
+            <textarea id="nf-content" rows="6" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none resize-none" placeholder="Tulis konten berita...">${news && MOCK_DATA.news.find(x => x.id === news.id) ? MOCK_DATA.news.find(x => x.id === news.id).content : ''}</textarea>
+          </div>
+        </form>`;
+      const footer = `
+        <button onclick="hideModal()" class="px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">Batal</button>
+        <button onclick="submitNews(${id || 'null'})" class="px-4 py-2.5 text-sm font-medium text-white bg-brand-700 hover:bg-brand-800 rounded-lg transition-colors">Simpan</button>`;
+      showModal(title, body, footer, 'lg');
+    }
+
+    function submitNews(id) {
+      const title = document.getElementById('nf-title').value.trim();
+      if (!title) { showAdminToast('Judul wajib diisi.', 'warning'); return; }
+      hideModal();
+      showAdminToast(id ? `Berita "${title}" berhasil diperbarui. (Data Contoh)` : `Berita "${title}" berhasil ditambahkan. (Data Contoh)`, 'success');
+      renderNewsTable();
+    }
+
+    function editNews(id) { showNewsForm(id); }
+
+    function deleteNews(id, title) {
+      showConfirm('Hapus Berita', `Apakah Anda yakin ingin menghapus berita "<strong>${title}</strong>"?`, function() {
+        showAdminToast(`Berita "${title}" berhasil dihapus. (Data Contoh)`, 'success');
+      }, 'Ya, Hapus', 'danger');
+    }
+
+    function handleNewsFilter() { newsCurrentPage = 1; renderNewsTable(); }
+
+    function showAddNews() { showNewsForm(null); }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const categories = ["Prestasi","Pengumuman","Donasi","Kegiatan","Informasi"];
+      initAdminPage('admin-news', 'Berita & Artikel', [{href:'news.html', label:'Berita'}]);
+      document.getElementById('admin-content').innerHTML = `
+        <div class="mb-4 p-4 bg-amber-50 border border-amber-200 rounded-xl flex items-center gap-3">
+          <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/></svg>
+          <p class="text-sm font-medium text-amber-800">Data Contoh — Semua data di halaman ini adalah data simulasi untuk demonstrasi.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 w-full sm:w-auto">
+            <div class="relative w-full sm:w-72">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg>
+              <input type="text" id="news-search" placeholder="Cari judul atau penulis..." class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" oninput="handleNewsFilter()">
+            </div>
+            <select id="news-status-filter" class="w-full sm:w-44 px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" onchange="handleNewsFilter()">
+              <option value="">Semua Status</option>
+              <option value="published">Dipublikasikan</option>
+              <option value="draft">Draft</option>
+              <option value="archived">Diarsipkan</option>
+            </select>
+            <select id="news-category-filter" class="w-full sm:w-44 px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" onchange="handleNewsFilter()">
+              <option value="">Semua Kategori</option>
+              ${categories.map(c => `<option value="${c}">${c}</option>`).join('')}
+            </select>
+          </div>
+          <button onclick="showAddNews()" class="flex items-center gap-2 px-4 py-2.5 bg-brand-700 hover:bg-brand-800 text-white text-sm font-medium rounded-lg transition-colors shrink-0">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            Tambah Berita
+          </button>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Judul</th>
+                  <th>Kategori</th>
+                  <th>Penulis</th>
+                  <th>Tanggal</th>
+                  <th>Status</th>
+                  <th>Dilihat</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="news-table-body"></tbody>
+            </table>
+          </div>
+          <div id="news-pagination"></div>
+        </div>
+      `;
+      renderNewsTable();
+    });
+  </script>
+</body>
+</html>

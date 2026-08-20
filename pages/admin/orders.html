@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#047857">
+  <title>Pesanan - Admin IKAMUHA</title>
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            brand: { 50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',800:'#065f46',900:'#064e3b',950:'#022c22' },
+            gold: { 50:'#fffbeb',100:'#fef3c7',200:'#fde68a',300:'#fcd34d',400:'#fbbf24',500:'#f59e0b',600:'#d97706',700:'#b45309' },
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <div id="admin-layout" class="min-h-screen"></div>
+  <script src="../../assets/js/mock-data.js"></script>
+  <script src="../../assets/js/cart.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script src="../../assets/js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initAdminPage('orders', 'Pesanan', [{href:'orders.html', label:'Pesanan'}]);
+
+      const allOrders = [...ADMIN_DATA.adminOrders];
+      const PER_PAGE = 5;
+      let state = { search:'', paymentStatus:'', orderStatus:'', page:1 };
+
+      function paymentBadge(status) {
+        const map = {
+          paid: '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">Lunas</span>',
+          pending: '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">Menunggu</span>',
+          failed: '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-700">Gagal</span>',
+          refunded: '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">Dikembalikan</span>'
+        };
+        return map[status] || statusBadge(status);
+      }
+
+      function orderStatusLabel(status) {
+        const map = {
+          new: '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-700">Baru</span>',
+          processing: '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">Diproses</span>',
+          ready: '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-violet-100 text-violet-700">Siap Kirim</span>',
+          shipped: '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-sky-100 text-sky-700">Dikirim</span>',
+          completed: '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">Selesai</span>',
+          cancelled: '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-700">Dibatalkan</span>'
+        };
+        return map[status] || statusBadge(status);
+      }
+
+      function fmtDate(d) {
+        return new Date(d).toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' });
+      }
+
+      function getFiltered() {
+        return allOrders.filter(o => {
+          if (state.search) {
+            const q = state.search.toLowerCase();
+            if (!o.id.toLowerCase().includes(q) && !o.customerName.toLowerCase().includes(q)) return false;
+          }
+          if (state.paymentStatus && o.paymentStatus !== state.paymentStatus) return false;
+          if (state.orderStatus && o.orderStatus !== state.orderStatus) return false;
+          return true;
+        });
+      }
+
+      function render() {
+        const filtered = getFiltered();
+        const totalPages = Math.ceil(filtered.length / PER_PAGE);
+        if (state.page > totalPages) state.page = 1;
+        const paged = filtered.slice((state.page - 1) * PER_PAGE, state.page * PER_PAGE);
+
+        let tableRows = '';
+        if (paged.length === 0) {
+          tableRows = '<tr><td colspan="7" class="text-center py-12 text-slate-500">Tidak ada pesanan ditemukan.</td></tr>';
+        } else {
+          tableRows = paged.map(o => `
+            <tr>
+              <td><span class="font-mono text-xs font-bold text-slate-900">${o.id}</span></td>
+              <td>
+                <div>
+                  <span class="font-medium text-slate-900">${o.customerName}</span>
+                  <span class="block text-xs text-slate-500">${o.customerEmail}</span>
+                </div>
+              </td>
+              <td class="text-sm text-slate-600">${fmtDate(o.date)}</td>
+              <td class="text-sm font-semibold text-slate-900">${formatIDR(o.total)}</td>
+              <td>${paymentBadge(o.paymentStatus)}</td>
+              <td>${orderStatusLabel(o.orderStatus)}</td>
+              <td>
+                <div class="flex items-center gap-1">
+                  <button onclick="viewOrder('${o.id}')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-emerald-600 transition-colors" title="Lihat Detail">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+                  </button>
+                  <button onclick="editOrderStatus('${o.id}')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-amber-600 transition-colors" title="Ubah Status">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"/></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `).join('');
+        }
+
+        document.getElementById('admin-content').innerHTML = `
+          <div class="mb-6 flex items-center gap-3 px-4 py-3 bg-amber-50 border border-amber-200 rounded-xl">
+            <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"/></svg>
+            <span class="text-sm font-medium text-amber-700">Data Contoh &#8212; Semua data di halaman ini adalah data contoh untuk keperluan prototipe.</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 w-full sm:w-auto">
+              <div class="relative w-full sm:w-64">
+                <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg>
+                <input type="text" id="search-input" placeholder="Cari ID atau nama..." class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" oninput="handleFilter()">
+              </div>
+              <select id="filter-payment" class="w-full sm:w-40 px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" onchange="handleFilter()">
+                <option value="">Semua Pembayaran</option>
+                <option value="paid">Lunas</option>
+                <option value="pending">Menunggu</option>
+                <option value="failed">Gagal</option>
+                <option value="refunded">Dikembalikan</option>
+              </select>
+              <select id="filter-order" class="w-full sm:w-40 px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" onchange="handleFilter()">
+                <option value="">Semua Status</option>
+                <option value="new">Baru</option>
+                <option value="processing">Diproses</option>
+                <option value="ready">Siap Kirim</option>
+                <option value="shipped">Dikirim</option>
+                <option value="completed">Selesai</option>
+                <option value="cancelled">Dibatalkan</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200">
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Pelanggan</th>
+                    <th>Tanggal</th>
+                    <th>Total</th>
+                    <th>Pembayaran</th>
+                    <th>Status Pesanan</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-table-body">${tableRows}</tbody>
+              </table>
+            </div>
+            <div id="orders-pagination">${renderAdminPagination(state.page, totalPages, 'goPage')}</div>
+          </div>
+        `;
+      }
+
+      window.goPage = (p) => { state.page = p; render(); window.scrollTo({top:100,behavior:'smooth'}); };
+
+      window.handleFilter = () => {
+        state.search = document.getElementById('search-input').value;
+        state.paymentStatus = document.getElementById('filter-payment').value;
+        state.orderStatus = document.getElementById('filter-order').value;
+        state.page = 1;
+        render();
+      };
+
+      window.viewOrder = (id) => {
+        const o = allOrders.find(x => x.id === id);
+        if (!o) return;
+        const itemsHtml = o.items.map(it => `
+          <div class="flex items-center justify-between py-2 border-b border-slate-100 last:border-0">
+            <div>
+              <span class="text-sm font-medium text-slate-900">${it.name}</span>
+              <span class="text-xs text-slate-500 ml-2">${it.variant !== '-' ? it.variant : ''} ${it.size !== '-' ? '/ ' + it.size : ''} x${it.qty}</span>
+            </div>
+            <span class="text-sm font-medium text-slate-700">${formatIDR(it.price * it.qty)}</span>
+          </div>
+        `).join('');
+
+        const body = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-mono text-sm font-bold text-slate-900">${o.id}</span>
+                <span class="text-sm text-slate-500 ml-2">${fmtDate(o.date)}</span>
+              </div>
+              ${orderStatusLabel(o.orderStatus)}
+            </div>
+            <div class="bg-slate-50 rounded-lg p-4">
+              <div class="grid grid-cols-2 gap-3 text-sm">
+                <div><span class="text-slate-500">Pelanggan</span><p class="font-medium text-slate-900">${o.customerName}</p></div>
+                <div><span class="text-slate-500">Email</span><p class="font-medium text-slate-900">${o.customerEmail}</p></div>
+                <div class="col-span-2"><span class="text-slate-500">Alamat Pengiriman</span><p class="font-medium text-slate-900">${o.shippingAddress}</p></div>
+              </div>
+            </div>
+            <div>
+              <h4 class="text-sm font-semibold text-slate-900 mb-2">Item Pesanan</h4>
+              ${itemsHtml}
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+              <span class="text-sm font-semibold text-slate-900">Total</span>
+              <span class="text-lg font-bold text-brand-700">${formatIDR(o.total)}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-slate-500">Pembayaran</span>
+              ${paymentBadge(o.paymentStatus)}
+            </div>
+          </div>`;
+        showModal('Detail Pesanan ' + o.id, body, `<button onclick="hideModal()" class="px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">Tutup</button>`, 'lg');
+      };
+
+      window.editOrderStatus = (id) => {
+        const o = allOrders.find(x => x.id === id);
+        if (!o) return;
+        const statuses = ['new','processing','ready','shipped','completed','cancelled'];
+        const labels = {new:'Baru',processing:'Diproses',ready:'Siap Kirim',shipped:'Dikirim',completed:'Selesai',cancelled:'Dibatalkan'};
+        const opts = statuses.map(s => `<option value="${s}" ${o.orderStatus === s ? 'selected' : ''}>${labels[s]}</option>`).join('');
+
+        const body = `
+          <div class="space-y-4">
+            <p class="text-sm text-slate-600">Mengubah status pesanan <strong class="font-mono">${o.id}</strong></p>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Status Pesanan</label>
+              <select id="edit-order-status" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                ${opts}
+              </select>
+            </div>
+          </div>`;
+        const footer = `
+          <button onclick="hideModal()" class="px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">Batal</button>
+          <button onclick="submitOrderStatus('${o.id}')" class="px-4 py-2.5 text-sm font-medium text-white bg-brand-700 hover:bg-brand-800 rounded-lg transition-colors">Simpan</button>`;
+        showModal('Ubah Status Pesanan', body, footer);
+      };
+
+      window.submitOrderStatus = (id) => {
+        const newStatus = document.getElementById('edit-order-status').value;
+        hideModal();
+        showAdminToast(`Status pesanan ${id} berhasil diubah menjadi "${newStatus}". (Data Contoh)`, 'success');
+      };
+
+      render();
+    });
+  </script>
+</body>
+</html>

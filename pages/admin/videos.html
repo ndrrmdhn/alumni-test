@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#047857">
+  <title>Video - Admin IKAMUHA</title>
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            brand: { 50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',800:'#065f46',900:'#064e3b',950:'#022c22' },
+            gold: { 50:'#fffbeb',100:'#fef3c7',200:'#fde68a',300:'#fcd34d',400:'#fbbf24',500:'#f59e0b',600:'#d97706',700:'#b45309' },
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <div id="admin-layout" class="min-h-screen"></div>
+  <script src="../../assets/js/mock-data.js"></script>
+  <script src="../../assets/js/cart.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script src="../../assets/js/admin.js"></script>
+  <script>
+    const videoGradients = [
+      'from-rose-600 to-rose-800',
+      'from-indigo-600 to-indigo-800',
+      'from-teal-600 to-teal-800',
+      'from-amber-600 to-amber-800',
+      'from-violet-600 to-violet-800',
+    ];
+
+    function getFilteredVideos() {
+      let data = [...ADMIN_DATA.adminVideos];
+      const search = (document.getElementById('video-search')?.value || '').toLowerCase();
+      const statusFilter = document.getElementById('video-status-filter')?.value || '';
+      if (search) data = data.filter(v => v.title.toLowerCase().includes(search) || v.category.toLowerCase().includes(search));
+      if (statusFilter) data = data.filter(v => v.status === statusFilter);
+      return data;
+    }
+
+    function renderVideos() {
+      const data = getFilteredVideos();
+      const container = document.getElementById('videos-container');
+      if (!data.length) {
+        container.innerHTML = `<div class="admin-empty col-span-full">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+          <h3>Tidak ada video ditemukan</h3>
+          <p>Silakan tambah video atau ubah filter pencarian.</p>
+        </div>`;
+        return;
+      }
+      container.innerHTML = data.map((v, i) => `
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-md transition-shadow">
+          <div class="h-40 bg-gradient-to-br ${videoGradients[i % videoGradients.length]} flex items-center justify-center relative cursor-pointer group">
+            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center group-hover:bg-white/30 transition-colors">
+              <svg class="w-7 h-7 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <div class="absolute bottom-2 right-2 bg-black/60 text-white text-xs font-medium px-2 py-1 rounded-lg">${v.duration}</div>
+            <div class="absolute top-2 left-2 bg-black/50 text-white text-xs font-medium px-2 py-1 rounded-lg flex items-center gap-1">
+              <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+              YouTube
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-slate-900 truncate">${v.title}</h3>
+            <div class="flex items-center gap-2 mt-2">
+              <span class="text-xs font-medium px-2 py-0.5 bg-brand-50 text-brand-700 rounded-full">${v.category}</span>
+            </div>
+            <div class="flex items-center justify-between mt-3">
+              <div class="flex items-center gap-3 text-xs text-slate-500">
+                <div class="flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+                  ${v.views.toLocaleString()}
+                </div>
+                <span>${formatDate(v.date)}</span>
+              </div>
+              ${statusBadge(v.status)}
+            </div>
+          </div>
+          <div class="px-4 py-3 bg-slate-50 border-t border-slate-100 flex items-center gap-2">
+            <button onclick="editVideo(${v.id})" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"/></svg>
+              Edit
+            </button>
+            <button onclick="deleteVideo(${v.id}, '${v.title.replace(/'/g,"\\'")}')" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-lg hover:bg-rose-100 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"/></svg>
+              Hapus
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function formatDate(d) {
+      const dt = new Date(d);
+      return dt.toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' });
+    }
+
+    function showVideoForm(id) {
+      const video = id ? ADMIN_DATA.adminVideos.find(v => v.id === id) : null;
+      const title = video ? 'Edit Video' : 'Tambah Video';
+      const categories = ["Dokumenter","Edukasi","Virtual Tour","Event","Lainnya"];
+      const body = `
+        <form id="video-form" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Judul Video</label>
+            <input type="text" id="vf-title" value="${video ? video.title : ''}" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="Judul video">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Kategori</label>
+            <select id="vf-category" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+              ${categories.map(c => `<option value="${c}" ${video && video.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">URL YouTube</label>
+            <input type="url" id="vf-url" value="${video ? 'https://www.youtube.com/watch?v=' + video.youtubeId : ''}" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="https://www.youtube.com/watch?v=...">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Deskripsi</label>
+            <textarea id="vf-desc" rows="4" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none resize-none" placeholder="Deskripsi video..."></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Status</label>
+            <select id="vf-status" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+              <option value="draft" ${video && video.status === 'draft' ? 'selected' : ''}>Draft</option>
+              <option value="published" ${video && video.status === 'published' ? 'selected' : ''}>Dipublikasikan</option>
+            </select>
+          </div>
+        </form>`;
+      const footer = `
+        <button onclick="hideModal()" class="px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">Batal</button>
+        <button onclick="submitVideo(${id || 'null'})" class="px-4 py-2.5 text-sm font-medium text-white bg-brand-700 hover:bg-brand-800 rounded-lg transition-colors">Simpan</button>`;
+      showModal(title, body, footer, 'lg');
+    }
+
+    function submitVideo(id) {
+      const title = document.getElementById('vf-title').value.trim();
+      const url = document.getElementById('vf-url').value.trim();
+      if (!title) { showAdminToast('Judul video wajib diisi.', 'warning'); return; }
+      if (!url && !id) { showAdminToast('URL YouTube wajib diisi.', 'warning'); return; }
+      hideModal();
+      showAdminToast(id ? `Video "${title}" berhasil diperbarui. (Data Contoh)` : `Video "${title}" berhasil ditambahkan. (Data Contoh)`, 'success');
+      renderVideos();
+    }
+
+    function editVideo(id) { showVideoForm(id); }
+
+    function deleteVideo(id, title) {
+      showConfirm('Hapus Video', `Apakah Anda yakin ingin menghapus video "<strong>${title}</strong>"?`, function() {
+        showAdminToast(`Video "${title}" berhasil dihapus. (Data Contoh)`, 'success');
+      }, 'Ya, Hapus', 'danger');
+    }
+
+    function handleVideoFilter() { renderVideos(); }
+
+    function showAddVideo() { showVideoForm(null); }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initAdminPage('videos', 'Video', [{href:'videos.html', label:'Video'}]);
+      document.getElementById('admin-content').innerHTML = `
+        <div class="mb-4 p-4 bg-amber-50 border border-amber-200 rounded-xl flex items-center gap-3">
+          <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/></svg>
+          <p class="text-sm font-medium text-amber-800">Data Contoh — Semua data di halaman ini adalah data simulasi untuk demonstrasi.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 w-full sm:w-auto">
+            <div class="relative w-full sm:w-72">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg>
+              <input type="text" id="video-search" placeholder="Cari judul atau kategori..." class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" oninput="handleVideoFilter()">
+            </div>
+            <select id="video-status-filter" class="w-full sm:w-44 px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" onchange="handleVideoFilter()">
+              <option value="">Semua Status</option>
+              <option value="published">Dipublikasikan</option>
+              <option value="draft">Draft</option>
+            </select>
+          </div>
+          <button onclick="showAddVideo()" class="flex items-center gap-2 px-4 py-2.5 bg-brand-700 hover:bg-brand-800 text-white text-sm font-medium rounded-lg transition-colors shrink-0">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            Tambah Video
+          </button>
+        </div>
+        <div id="videos-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      `;
+      renderVideos();
+    });
+  </script>
+</body>
+</html>

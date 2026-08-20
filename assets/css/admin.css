@@ -1,0 +1,224 @@
+/* Admin Dashboard Styles */
+
+/* Sidebar */
+.admin-sidebar {
+  @apply fixed top-0 left-0 bottom-0 w-64 bg-slate-900 text-slate-300 z-40 flex flex-col transition-transform duration-300;
+}
+.admin-sidebar .sidebar-logo {
+  @apply flex items-center gap-3 px-5 py-4 border-b border-slate-700/50 shrink-0;
+}
+.admin-sidebar .sidebar-nav {
+  @apply flex-1 overflow-y-auto py-3 px-3;
+}
+.admin-sidebar .sidebar-nav-item {
+  @apply flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-lg transition-colors duration-200;
+}
+.admin-sidebar .sidebar-nav-item:hover {
+  @apply bg-slate-800 text-white;
+}
+.admin-sidebar .sidebar-nav-item.active {
+  @apply bg-emerald-600 text-white;
+}
+.admin-sidebar .sidebar-nav-group-label {
+  @apply px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500;
+}
+.admin-sidebar .sidebar-footer {
+  @apply border-t border-slate-700/50 px-5 py-4 shrink-0;
+}
+
+/* Topbar */
+.admin-topbar {
+  @apply bg-white border-b border-slate-200 px-4 lg:px-6 h-16 flex items-center justify-between shrink-0;
+}
+
+/* Main Content */
+.admin-main {
+  @apply bg-slate-50 flex-1 overflow-y-auto;
+}
+
+/* Mobile overlay */
+.admin-overlay {
+  @apply fixed inset-0 bg-black/50 z-30 lg:hidden hidden;
+}
+
+/* Stat Cards */
+.stat-card {
+  @apply bg-white rounded-xl border border-slate-200 p-5 flex items-start gap-4;
+}
+
+/* Admin Table */
+.admin-table {
+  @apply w-full text-sm;
+}
+.admin-table thead {
+  @apply bg-slate-50 border-b border-slate-200;
+}
+.admin-table th {
+  @apply px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider;
+}
+.admin-table td {
+  @apply px-4 py-3 text-slate-700;
+}
+.admin-table tbody tr {
+  @apply border-b border-slate-100 hover:bg-slate-50 transition-colors;
+}
+.admin-table tbody tr:last-child {
+  @apply border-b-0;
+}
+
+/* Status badges */
+.status-badge {
+  @apply inline-flex items-center px-2.5 py-0.5 text-xs font-semibold rounded-full;
+}
+.status-badge.verified, .status-badge.active, .status-badge.paid, .status-badge.completed, .status-badge.published, .status-badge.available {
+  @apply bg-emerald-50 text-emerald-700;
+}
+.status-badge.pending {
+  @apply bg-amber-50 text-amber-700;
+}
+.status-badge.rejected, .status-badge.failed, .status-badge.cancelled, .status-badge.out_of_stock {
+  @apply bg-rose-50 text-rose-700;
+}
+.status-badge.draft {
+  @apply bg-slate-100 text-slate-600;
+}
+.status-badge.expired, .status-badge.refunded {
+  @apply bg-orange-50 text-orange-700;
+}
+.status-badge.inactive {
+  @apply bg-slate-100 text-slate-500;
+}
+.status-badge.new, .status-badge.registered, .status-badge.scheduled {
+  @apply bg-sky-50 text-sky-700;
+}
+.status-badge.processing, .status-badge.low_stock {
+  @apply bg-violet-50 text-violet-700;
+}
+.status-badge.ready, .status-badge.upcoming {
+  @apply bg-blue-50 text-blue-700;
+}
+.status-badge.shipped {
+  @apply bg-indigo-50 text-indigo-700;
+}
+.status-badge.attended {
+  @apply bg-emerald-50 text-emerald-700;
+}
+.status-badge.absent {
+  @apply bg-rose-50 text-rose-700;
+}
+.status-badge.ongoing {
+  @apply bg-amber-50 text-amber-700;
+}
+
+/* Admin Modal */
+.admin-modal-overlay {
+  @apply fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4;
+}
+.admin-modal-overlay.show {
+  @apply flex;
+}
+.admin-modal {
+  @apply bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto;
+}
+.admin-modal-header {
+  @apply px-6 py-4 border-b border-slate-200 flex items-center justify-between;
+}
+.admin-modal-body {
+  @apply px-6 py-4;
+}
+.admin-modal-footer {
+  @apply px-6 py-4 border-t border-slate-200 flex items-center justify-end gap-3;
+}
+
+/* Tabs */
+.admin-tab {
+  @apply px-4 py-2.5 text-sm font-medium text-slate-500 border-b-2 border-transparent hover:text-slate-700 transition-colors cursor-pointer;
+}
+.admin-tab.active {
+  @apply text-emerald-700 border-emerald-700;
+}
+
+/* Pagination */
+.admin-pagination {
+  @apply flex items-center justify-between px-4 py-3 border-t border-slate-200;
+}
+.admin-pagination-btn {
+  @apply px-3 py-1.5 text-sm font-medium text-slate-600 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+}
+.admin-pagination-btn.active {
+  @apply bg-emerald-700 text-white border-emerald-700;
+}
+.admin-pagination-btn:hover:not(.active):not(:disabled) {
+  @apply bg-slate-50;
+}
+
+/* Empty state */
+.admin-empty {
+  @apply text-center py-16;
+}
+.admin-empty svg {
+  @apply w-16 h-16 text-slate-300 mx-auto mb-4;
+}
+.admin-empty h3 {
+  @apply text-lg font-semibold text-slate-700 mb-2;
+}
+.admin-empty p {
+  @apply text-sm text-slate-500;
+}
+
+/* Sidebar responsive */
+@media (max-width: 1023px) {
+  .admin-sidebar {
+    @apply -translate-x-full;
+  }
+  .admin-sidebar.open {
+    @apply translate-x-0;
+  }
+}
+
+/* Scrollbar */
+.admin-sidebar .sidebar-nav::-webkit-scrollbar {
+  width: 4px;
+}
+.admin-sidebar .sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+.admin-sidebar .sidebar-nav::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 2px;
+}
+
+/* Chart bars */
+.chart-bar {
+  @apply rounded-t transition-all duration-300;
+}
+.chart-bar:hover {
+  opacity: 0.8;
+}
+
+/* Table container overflow */
+.table-responsive {
+  @apply overflow-x-auto;
+}
+
+/* Admin dropdown */
+.admin-dropdown {
+  @apply absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-slate-200 py-1 z-50 hidden;
+}
+.admin-dropdown.show {
+  @apply block;
+}
+.admin-dropdown-item {
+  @apply flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer;
+}
+
+/* Breadcrumb */
+.admin-breadcrumb {
+  @apply flex items-center gap-2 text-sm text-slate-500;
+}
+.admin-breadcrumb a {
+  @apply hover:text-emerald-600 transition-colors;
+}
+.admin-breadcrumb .separator {
+  @apply text-slate-300;
+}

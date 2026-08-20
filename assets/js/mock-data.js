@@ -160,3 +160,203 @@ const MOCK_DATA = {
     ]
   },
 };
+
+const ADMIN_DATA = {
+  stats: {
+    totalAlumni: 2847,
+    pendingVerification: 23,
+    totalEvents: 18,
+    newOrders: 7,
+    totalMerchandise: 8,
+    revenue: 45750000,
+    totalNews: 24,
+    totalOfficials: 12,
+    activeCards: 1856,
+    monthlyAlumni: [32,45,28,67,54,41,78,63,52,89,71,44],
+    monthlyRevenue: [4200000,3800000,5100000,6300000,4800000,5500000,7200000,6100000,5800000,8400000,7600000,5300000],
+  },
+
+  adminAlumni: [
+    {id:1,name:"Dr. Ahmad Fauzi, M.Kes",generation:"1998",profession:"Dokter Spesialis",location:"Yogyakarta",avatar:"AF",color:"bg-emerald-600",status:"verified",email:"ahmad.fauzi@email.com",phone:"0812-3456-7890",education:"FK UGM",company:"RSUD Dr. Sardjito",joinDate:"2024-01-15"},
+    {id:2,name:"Siti Nurhaliza, S.T., M.T.",generation:"2002",profession:"Software Engineer",location:"Jakarta",avatar:"SN",color:"bg-sky-600",status:"verified",email:"siti.nurhaliza@email.com",phone:"0856-7890-1234",education:"ITB",company:"Gojek",joinDate:"2024-02-10"},
+    {id:3,name:"Budi Santoso, S.Pd.",generation:"2000",profession:"Guru & Pendiri Yayasan",location:"Surabaya",avatar:"BS",color:"bg-amber-600",status:"verified",email:"budi.santoso@email.com",phone:"0821-3456-7891",education:"UNESA",company:"Yayasan Pendidikan Harapan",joinDate:"2024-01-20"},
+    {id:4,name:"Rina Wulandari, S.E., M.M.",generation:"2001",profession:"Entrepreneur",location:"Yogyakarta",avatar:"RW",color:"bg-violet-600",status:"verified",email:"rina.wulandari@email.com",phone:"0878-1234-5678",education:"UPN",company:"Batik Nusantara Collection",joinDate:"2024-03-05"},
+    {id:5,name:"Andi Prasetyo, S.Kom.",generation:"2004",profession:"Software Engineer",location:"Jakarta",avatar:"AP",color:"bg-indigo-600",status:"verified",email:"andi.prasetyo@email.com",phone:"0813-4567-8901",education:"UI",company:"Tokopedia",joinDate:"2024-02-28"},
+    {id:6,name:"Dewi Kartika, S.Psi., M.Psi.",generation:"1999",profession:"Psikolog",location:"Bandung",avatar:"DK",color:"bg-rose-600",status:"verified",email:"dewi.kartika@email.com",phone:"0857-8901-2345",education:"UNPAD",company:"Rumah Psikologi Bandung",joinDate:"2024-04-12"},
+    {id:7,name:"Hendra Wijaya, S.IP., M.A.",generation:"2001",profession:"Akademisi",location:"Yogyakarta",avatar:"HW",color:"bg-teal-600",status:"verified",email:"hendra.wijaya@email.com",phone:"0822-5678-9012",education:"UGM",company:"UGM",joinDate:"2024-01-28"},
+    {id:8,name:"Maya Anggraeni, S.Psi.",generation:"2007",profession:"Psikolog",location:"Surabaya",avatar:"MA",color:"bg-pink-600",status:"verified",email:"maya.anggraeni@email.com",phone:"0856-9012-3456",education:"UNAIR",company:"Rumah Psikologi Anak",joinDate:"2024-05-01"},
+    {id:9,name:"Fajar Pratama, S.Kom.",generation:"2003",profession:"Entrepreneur",location:"Jakarta",avatar:"FP",color:"bg-emerald-600",status:"verified",email:"fajar.pratama@email.com",phone:"0813-6789-0123",education:"ITB",company:"EduTech Indonesia",joinDate:"2024-02-14"},
+    {id:10,name:"Putri Anindhita, S.Ak.",generation:"2005",profession:"Akuntan",location:"Semarang",avatar:"PA",color:"bg-orange-600",status:"verified",email:"putri.anindhita@email.com",phone:"0821-7890-1234",education:"UNDIP",company:"PwC Indonesia",joinDate:"2024-03-20"},
+    {id:11,name:"Rizky Aditya, S.T.",generation:"2006",profession:"Insinyur",location:"Surabaya",avatar:"RA",color:"bg-cyan-600",status:"verified",email:"rizky.aditya@email.com",phone:"0856-0123-4567",education:"ITS",company:"Waskita Karya",joinDate:"2024-04-08"},
+    {id:12,name:"Lestari Wulandari, S.H.",generation:"2004",profession:"Advokat",location:"Yogyakarta",avatar:"LW",color:"bg-lime-600",status:"verified",email:"lestari.wulandari@email.com",phone:"0878-3456-7890",education:"UGM",company:"LBH Yogyakarta",joinDate:"2024-05-15"},
+    {id:13,name:"Dimas Kurniawan, S.Ds.",generation:"2008",profession:"Desainer",location:"Bandung",avatar:"DK2",color:"bg-fuchsia-600",status:"pending",email:"dimas.kurniawan@email.com",phone:"0812-5678-9012",education:"ITB",company:"Kreatif Studio",joinDate:"2026-08-01"},
+    {id:14,name:"Sari Melati, S.Farm.",generation:"2002",profession:"Farmasis",location:"Makassar",avatar:"SM",color:"bg-teal-600",status:"pending",email:"sari.melati@email.com",phone:"0822-8901-2345",education:"UNHAS",company:"PT Herbal Nusantara",joinDate:"2026-08-05"},
+    {id:15,name:"Arif Rahman, S.I.Kom.",generation:"2009",profession:"Jurnalis",location:"Jakarta",avatar:"AR",color:"bg-sky-600",status:"pending",email:"arif.rahman@email.com",phone:"0856-1234-5678",education:"UI",company:"Kompas",joinDate:"2026-08-10"},
+    {id:16,name:"Nina Salsabila, S.Ked.",generation:"2010",profession:"Dokter",location:"Malang",avatar:"NS",color:"bg-emerald-600",status:"rejected",email:"nina.salsabila@email.com",phone:"0813-4567-8901",education:"UB",company:"Puskesmas Kab. Malang",joinDate:"2026-07-20"},
+    {id:17,name:"Bambang Setiawan, S.E.",generation:"1995",profession:"Wiraswasta",location:"Solo",avatar:"BS2",color:"bg-amber-600",status:"verified",email:"bambang.setiawan@email.com",phone:"0821-6789-0123",education:"UNS",company:"Nasi Goreng Nusantara",joinDate:"2024-06-01"},
+    {id:18,name:"Khairunnisa, S.Pd.",generation:"2011",profession:"Guru",location:"Denpasar",avatar:"KN",color:"bg-rose-600",status:"pending",email:"khairunnisa@email.com",phone:"0857-9012-3456",education:"UNDIKSHA",company:"SMA Negeri 1 Denpasar",joinDate:"2026-08-12"},
+    {id:19,name:"Reza Firmansyah, S.T., M.Eng.",generation:"2000",profession:"Insinyur",location:"Balikpapan",avatar:"RF",color:"bg-indigo-600",status:"verified",email:"reza.firmansyah@email.com",phone:"0878-2345-6789",education:"ITS & NUS",company:"Pertamina",joinDate:"2024-07-10"},
+    {id:20,name:"Ayu Lestari, S.Sn.",generation:"2006",profession:"Desainer",location:"Yogyakarta",avatar:"AL",color:"bg-violet-600",status:"verified",email:"ayu.lestari@email.com",phone:"0812-7890-1234",education:"ISI Yogyakarta",company:"Batik Modern ID",joinDate:"2024-08-15"},
+  ],
+
+  pendingAlumni: [
+    {id:13,name:"Dimas Kurniawan, S.Ds.",generation:"2008",profession:"Desainer",location:"Bandung",avatar:"DK2",color:"bg-fuchsia-600",email:"dimas.kurniawan@email.com",phone:"0812-5678-9012",education:"ITB",company:"Kreatif Studio",registerDate:"2026-08-01",reason:"Ingin terhubung dengan sesama alumni SMAMDA dan berkontribusi di bidang desain."},
+    {id:14,name:"Sari Melati, S.Farm.",generation:"2002",profession:"Farmasis",location:"Makassar",avatar:"SM",color:"bg-teal-600",email:"sari.melati@email.com",phone:"0822-8901-2345",education:"UNHAS",company:"PT Herbal Nusantara",registerDate:"2026-08-05",reason:"Ingin berbagi pengalaman di bidang farmasi dan herbal."},
+    {id:15,name:"Arif Rahman, S.I.Kom.",generation:"2009",profession:"Jurnalis",location:"Jakarta",avatar:"AR",color:"bg-sky-600",email:"arif.rahman@email.com",phone:"0856-1234-5678",education:"UI",company:"Kompas",registerDate:"2026-08-10",reason:"Ingin mengikuti perkembangan dan kegiatan alumni."},
+    {id:18,name:"Khairunnisa, S.Pd.",generation:"2011",profession:"Guru",location:"Denpasar",avatar:"KN",color:"bg-rose-600",email:"khairunnisa@email.com",phone:"0857-9012-3456",education:"UNDIKSHA",company:"SMA Negeri 1 Denpasar",registerDate:"2026-08-12",reason:"Ingin berpartisipasi dalam program mentoring alumni."},
+  ],
+
+  officials: [
+    {id:1,name:"H. Drs. Suryanto, M.Pd.",position:"Ketua Umum",period:"2024-2027",generation:"1985",avatar:"SY",color:"bg-emerald-700",status:"active",email:"suryanto@email.com",phone:"0812-1111-2222"},
+    {id:2,name:"Dra. Hj. Kartini, M.M.",position:"Sekretaris",period:"2024-2027",generation:"1988",avatar:"KT",color:"bg-sky-700",status:"active",email:"kartini@email.com",phone:"0856-2222-3333"},
+    {id:3,name:"H. Bambang Hermanto, S.E.",position:"Bendahara",period:"2024-2027",generation:"1990",avatar:"BH",color:"bg-amber-700",status:"active",email:"bambang.h@email.com",phone:"0821-3333-4444"},
+    {id:4,name:"Dr. Agus Setiawan, M.Kes.",position:"Wakil Ketua",period:"2024-2027",generation:"1987",avatar:"AS",color:"bg-violet-700",status:"active",email:"agus.setiawan@email.com",phone:"0878-4444-5555"},
+    {id:5,name:"Siti Aminah, S.Pd., M.Pd.",position:"Kepala Bidang Pendidikan",period:"2024-2027",generation:"1992",avatar:"SA",color:"bg-rose-700",status:"active",email:"siti.aminah@email.com",phone:"0813-5555-6666"},
+    {id:6,name:"Rudi Hartono, S.T.",position:"Kepala Bidang Kerja Sama",period:"2024-2027",generation:"1993",avatar:"RH",color:"bg-indigo-700",status:"active",email:"rudi.hartono@email.com",phone:"0857-6666-7777"},
+    {id:7,name:"Maya Putri, S.E., M.M.",position:"Kepala Bidang Usaha",period:"2024-2027",generation:"1995",avatar:"MP",color:"bg-teal-700",status:"active",email:"maya.putri@email.com",phone:"0822-7777-8888"},
+    {id:8,name:"Hendro Wicaksono, S.H.",position:"Kepala Bidang Hukum",period:"2024-2027",generation:"1991",avatar:"HW2",color:"bg-orange-700",status:"active",email:"hendro.w@email.com",phone:"0878-8888-9999"},
+    {id:9,name:"Data Contoh",position:"Ketua Umum",period:"2020-2024",generation:"1980",avatar:"DC",color:"bg-slate-500",status:"inactive",email:"-",phone:"-"},
+    {id:10,name:"Data Contoh",position:"Sekretaris",period:"2020-2024",generation:"1982",avatar:"DC2",color:"bg-slate-500",status:"inactive",email:"-",phone:"-"},
+    {id:11,name:"Data Contoh",position:"Bendahara",period:"2020-2024",generation:"1983",avatar:"DC3",color:"bg-slate-500",status:"inactive",email:"-",phone:"-"},
+    {id:12,name:"Data Contoh",position:"Wakil Ketua",period:"2020-2024",generation:"1984",avatar:"DC4",color:"bg-slate-500",status:"inactive",email:"-",phone:"-"},
+  ],
+
+  adminNews: [
+    {id:1,title:"Alumni 2005 Sukses Dirikan Startup Edukasi",category:"Prestasi",author:"Admin Alumni",date:"2026-08-05",status:"published",views:1245,thumbnail:"news-edukasi"},
+    {id:2,title:"Pembangunan Gedung Alumni Center Dimulai",category:"Pengumuman",author:"Admin Alumni",date:"2026-08-01",status:"published",views:987,thumbnail:"news-gedung"},
+    {id:3,title:"Donasi Alumni untuk Beasiswa Terkumpul Rp 2.5 Miliar",category:"Donasi",author:"Admin Alumni",date:"2026-07-28",status:"published",views:2103,thumbnail:"news-donasi"},
+    {id:4,title:"Tim Robotika SMAMDA Juara 2 Kompetisi Nasional",category:"Prestasi",author:"Admin Alumni",date:"2026-07-20",status:"published",views:1567,thumbnail:"news-robotika"},
+    {id:5,title:"Sharing Session: Sukses Berkarier di Bidang Kesehatan",category:"Kegiatan",author:"Admin Alumni",date:"2026-07-15",status:"published",views:834,thumbnail:"news-sharing"},
+    {id:6,title:"Alumni Berhasil Raih Beasiswa S2 ke Luar Negeri",category:"Prestasi",author:"Admin Alumni",date:"2026-07-10",status:"published",views:1892,thumbnail:"news-beasiswa"},
+    {id:7,title:"Program Mentor Alumni untuk Siswa SMA",category:"Kegiatan",author:"Admin Alumni",date:"2026-07-05",status:"published",views:678,thumbnail:"news-mentor"},
+    {id:8,title:"Renovasi Mushola Sekolah Selesai",category:"Informasi",author:"Admin Alumni",date:"2026-07-01",status:"published",views:456,thumbnail:"news-mushola"},
+    {id:9,title:"Rencana Program Beasiswa Tahun 2027",category:"Pengumuman",author:"Admin Alumni",date:"2026-08-15",status:"draft",views:0,thumbnail:"news-draft1"},
+    {id:10,title:"Undangan Halal Bihalal Alumni",category:"Pengumuman",author:"Admin Alumni",date:"2026-03-20",status:"archived",views:3201,thumbnail:"news-halal"},
+  ],
+
+  adminGallery: [
+    {id:1,title:"Reuni Akbar 2025",category:"Event",date:"2025-12-15",photos:24,status:"published"},
+    {id:2,title:"Bakti Sosial Kotagede",category:"Kegiatan",date:"2026-03-10",photos:18,status:"published"},
+    {id:3,title:"Halal Bihalal 1448 H",category:"Keagamaan",date:"2026-04-05",photos:45,status:"published"},
+    {id:4,title:"Seminar Karier Alumni",category:"Seminar",date:"2026-05-20",photos:12,status:"published"},
+    {id:5,title:"Wisuda Siswa SMAMDA 2026",category:"Sekolah",date:"2026-06-01",photos:36,status:"published"},
+    {id:6,title:"Gathering Pengurus",category:"Internal",date:"2026-07-15",photos:15,status:"draft"},
+  ],
+
+  adminStories: [
+    {id:1,name:"Fajar Pratama, S.Kom.",title:"Dari Siswa Pendiam hingga CEO Tech Company",generation:"2003",status:"published",date:"2026-06-15",views:2341},
+    {id:2,name:"Maya Anggraeni, S.Psi.",title:"Membangun Klinik Psikologi Gratis untuk Anak Trauma",generation:"2007",status:"published",date:"2026-06-10",views:1876},
+    {id:3,name:"Hendra Wijaya, S.IP., M.A.",title:"Aktivis Lingkungan yang Dikenal Internasional",generation:"2001",status:"published",date:"2026-05-28",views:1543},
+    {id:4,name:"Rina Wulandari, S.E., M.M.",title:"Mengangkat Batik Yogyakarta ke Pasar Internasional",generation:"2001",status:"published",date:"2026-05-20",views:1234},
+    {id:5,name:"Budi Santoso, S.Pd.",title:"Meninggalkan Gaji Besar untuk Mengajar di Pedesaan",generation:"2000",status:"published",date:"2026-04-15",views:987},
+    {id:6,name:"Siti Nurhaliza, S.T., M.T.",title:"Breaking the Glass Ceiling di Industri Teknologi",generation:"2002",status:"draft",date:"2026-08-01",views:0},
+  ],
+
+  adminVideos: [
+    {id:1,title:"Kilas Balik SMAMDA 2025",category:"Dokumenter",date:"2026-01-15",views:3456,duration:"12:34",status:"published",youtubeId:"mock1"},
+    {id:2,title:"Tips Karier dari Alumni Dokter",category:"Edukasi",date:"2026-03-20",views:2187,duration:"18:45",status:"published",youtubeId:"mock2"},
+    {id:3,title:"Tour Virtual Gedung Alumni Center",category:"Virtual Tour",date:"2026-05-10",views:1543,duration:"8:20",status:"published",youtubeId:"mock3"},
+    {id:4,title:"Reuni Mini Angkatan 2010",category:"Event",date:"2026-07-25",views:432,duration:"15:00",status:"draft",youtubeId:"mock4"},
+    {id:5,title:"Workshop Kewirausahaan Alumni",category:"Edukasi",date:"2026-06-15",views:876,duration:"45:30",status:"published",youtubeId:"mock5"},
+  ],
+
+  adminEvents: [
+    {id:1,title:"Reuni Akbar Angkatan 2000-2005",date:"2026-09-15",time:"09:00 - 15:00",location:"Gedung Serbaguna SMA Muhammadiyah 2",participants:156,maxParticipants:200,category:"Reuni",status:"upcoming",price:0},
+    {id:2,title:"Seminar Karier & Networking",date:"2026-09-28",time:"13:00 - 17:00",location:"Auditorium Utama",participants:89,maxParticipants:150,category:"Seminar",status:"upcoming",price:0},
+    {id:3,title:"Bakti Sosial & Pengabdian Masyarakat",date:"2026-10-12",time:"07:00 - 12:00",location:"Kec. Kotagede, Yogyakarta",participants:67,maxParticipants:100,category:"Bakti Sosial",status:"upcoming",price:0},
+    {id:4,title:"Workshop Kewirausahaan Alumni",date:"2026-10-25",time:"09:00 - 16:00",location:"Ruang Multimedia SMA Muhammadiyah 2",participants:45,maxParticipants:50,category:"Workshop",status:"upcoming",price:50000},
+    {id:5,title:"Halal Bihalal Alumni 1448 H",date:"2026-04-05",time:"10:00 - 14:00",location:"Aula Utama SMA Muhammadiyah 2",participants:312,maxParticipants:400,category:"Keagamaan",status:"completed",price:0},
+    {id:6,title:"Reuni Mini Angkatan 2010",date:"2026-07-20",time:"18:00 - 22:00",location:"Cafe Taman Sari, Yogyakarta",participants:34,maxParticipants:40,category:"Reuni",status:"completed",price:25000},
+    {id:7,title:"Workshop Digital Marketing",date:"2026-08-30",time:"09:00 - 13:00",location:"Lab Komputer SMA Muhammadiyah 2",participants:0,maxParticipants:30,category:"Workshop",status:"draft",price:30000},
+  ],
+
+  eventParticipants: [
+    {id:1,eventId:1,name:"Dr. Ahmad Fauzi, M.Kes",email:"ahmad.fauzi@email.com",phone:"0812-3456-7890",registerDate:"2026-07-20",paymentStatus:"paid",attendanceStatus:"registered",generation:"1998"},
+    {id:2,eventId:1,name:"Siti Nurhaliza, S.T., M.T.",email:"siti.nurhaliza@email.com",phone:"0856-7890-1234",registerDate:"2026-07-21",paymentStatus:"paid",attendanceStatus:"registered",generation:"2002"},
+    {id:3,eventId:1,name:"Budi Santoso, S.Pd.",email:"budi.santoso@email.com",phone:"0821-3456-7891",registerDate:"2026-07-22",paymentStatus:"paid",attendanceStatus:"registered",generation:"2000"},
+    {id:4,eventId:1,name:"Rina Wulandari, S.E., M.M.",email:"rina.wulandari@email.com",phone:"0878-1234-5678",registerDate:"2026-07-23",paymentStatus:"paid",attendanceStatus:"registered",generation:"2001"},
+    {id:5,eventId:1,name:"Andi Prasetyo, S.Kom.",email:"andi.prasetyo@email.com",phone:"0813-4567-8901",registerDate:"2026-07-25",paymentStatus:"pending",attendanceStatus:"registered",generation:"2004"},
+    {id:6,eventId:2,name:"Dr. Ahmad Fauzi, M.Kes",email:"ahmad.fauzi@email.com",phone:"0812-3456-7890",registerDate:"2026-08-01",paymentStatus:"paid",attendanceStatus:"attended",generation:"1998"},
+    {id:7,eventId:2,name:"Siti Nurhaliza, S.T., M.T.",email:"siti.nurhaliza@email.com",phone:"0856-7890-1234",registerDate:"2026-08-02",paymentStatus:"paid",attendanceStatus:"attended",generation:"2002"},
+    {id:8,eventId:2,name:"Rina Wulandari, S.E., M.M.",email:"rina.wulandari@email.com",phone:"0878-1234-5678",registerDate:"2026-08-03",paymentStatus:"paid",attendanceStatus:"absent",generation:"2001"},
+    {id:9,eventId:4,name:"Fajar Pratama, S.Kom.",email:"fajar.pratama@email.com",phone:"0813-6789-0123",registerDate:"2026-08-15",paymentStatus:"paid",attendanceStatus:"registered",generation:"2003"},
+    {id:10,eventId:4,name:"Dimas Kurniawan, S.Ds.",email:"dimas.kurniawan@email.com",phone:"0812-5678-9012",registerDate:"2026-08-16",paymentStatus:"pending",attendanceStatus:"registered",generation:"2008"},
+  ],
+
+  adminProducts: [
+    {id:1,name:"Alumni Hoodie Premium",category:"Apparel",price:285000,originalPrice:350000,stock:45,stockStatus:"available",status:"published",sold:124,image:"hoodie",badge:"Best Seller"},
+    {id:2,name:"Tumbler Eksklusif Alumni",category:"Accessories",price:125000,originalPrice:null,stock:89,stockStatus:"available",status:"published",sold:87,image:"tumbler",badge:"New"},
+    {id:3,name:"Tote Bag Canvas Limited Edition",category:"Apparel",price:95000,originalPrice:120000,stock:34,stockStatus:"available",status:"published",sold:56,image:"totebag",badge:"Limited"},
+    {id:4,name:"Pin Alumni Eksklusif Set",category:"Accessories",price:75000,originalPrice:null,stock:0,stockStatus:"out_of_stock",status:"published",sold:203,image:"pin",badge:null},
+    {id:5,name:"Alumni T-Shirt Heritage",category:"Apparel",price:175000,originalPrice:200000,stock:8,stockStatus:"low_stock",status:"published",sold:78,image:"tshirt",badge:null},
+    {id:6,name:"Mug Eksklusif Alumni",category:"Souvenir",price:65000,originalPrice:null,stock:67,stockStatus:"available",status:"published",sold:45,image:"mug",badge:"New"},
+    {id:7,name:"Jacket Alumni Varsity",category:"Apparel",price:450000,originalPrice:550000,stock:12,stockStatus:"available",status:"published",sold:34,image:"jacket",badge:"Premium"},
+    {id:8,name:"Stiker Pack Alumni",category:"Souvenir",price:25000,originalPrice:null,stock:3,stockStatus:"low_stock",status:"draft",sold:156,image:"sticker",badge:null},
+  ],
+
+  productCategories: [
+    {id:1,name:"Apparel",slug:"apparel",description:"Pakaian dan aksesoris fashion alumni",productCount:4,icon:"shirt"},
+    {id:2,name:"Accessories",slug:"accessories",description:"Aksesoris pendukung sehari-hari",productCount:2,icon:"watch"},
+    {id:3,name:"Souvenir",slug:"souvenir",description:"Cinderamata dan kenang-kenangan",productCount:2,icon:"gift"},
+  ],
+
+  adminOrders: [
+    {id:"ORD-2026-001",customerName:"Ahmad Fauzi",customerEmail:"ahmad.fauzi@email.com",date:"2026-08-15",items:[{name:"Alumni Hoodie Premium",qty:2,price:285000,variant:"Hitam",size:"L"}],total:570000,paymentStatus:"paid",orderStatus:"shipped",shippingAddress:"Jl. Malioboro No. 23, Yogyakarta"},
+    {id:"ORD-2026-002",customerName:"Siti Nurhaliza",customerEmail:"siti.nurhaliza@email.com",date:"2026-08-14",items:[{name:"Tumbler Eksklusif Alumni",qty:1,price:125000,variant:"Silver",size:"-"},{name:"Mug Eksklusif Alumni",qty:2,price:65000,variant:"-",size:"-"}],total:255000,paymentStatus:"paid",orderStatus:"processing",shippingAddress:"Jl. Sudirman No. 45, Jakarta Selatan"},
+    {id:"ORD-2026-003",customerName:"Budi Santoso",customerEmail:"budi.santoso@email.com",date:"2026-08-13",items:[{name:"Jacket Alumni Varsity",qty:1,price:450000,variant:"Navy-Gold",size:"XL"}],total:450000,paymentStatus:"paid",orderStatus:"completed",shippingAddress:"Jl. Pemuda No. 12, Surabaya"},
+    {id:"ORD-2026-004",customerName:"Rina Wulandari",customerEmail:"rina.wulandari@email.com",date:"2026-08-12",items:[{name:"Alumni T-Shirt Heritage",qty:3,price:175000,variant:"Putih",size:"M"}],total:525000,paymentStatus:"pending",orderStatus:"new",shippingAddress:"Jl. Gejayan No. 88, Yogyakarta"},
+    {id:"ORD-2026-005",customerName:"Andi Prasetyo",customerEmail:"andi.prasetyo@email.com",date:"2026-08-11",items:[{name:"Tote Bag Canvas Limited Edition",qty:1,price:95000,variant:"Natural",size:"-"},{name:"Stiker Pack Alumni",qty:2,price:25000,variant:"-",size:"-"}],total:145000,paymentStatus:"paid",orderStatus:"ready",shippingAddress:"Jl. Kuningan No. 5, Jakarta"},
+    {id:"ORD-2026-006",customerName:"Dewi Kartika",customerEmail:"dewi.kartika@email.com",date:"2026-08-10",items:[{name:"Alumni Hoodie Premium",qty:1,price:285000,variant:"Navy",size:"M"}],total:285000,paymentStatus:"failed",orderStatus:"cancelled",shippingAddress:"Jl. Buah Batu No. 30, Bandung"},
+    {id:"ORD-2026-007",customerName:"Hendra Wijaya",customerEmail:"hendra.wijaya@email.com",date:"2026-08-09",items:[{name:"Mug Eksklusif Alumni",qty:5,price:65000,variant:"-",size:"-"}],total:325000,paymentStatus:"paid",orderStatus:"completed",shippingAddress:"Jl. Colombo No. 1, Yogyakarta"},
+    {id:"ORD-2026-008",customerName:"Fajar Pratama",customerEmail:"fajar.pratama@email.com",date:"2026-08-08",items:[{name:"Jacket Alumni Varsity",qty:1,price:450000,variant:"Black-Green",size:"L"},{name:"Pin Alumni Eksklusif Set",qty:2,price:75000,variant:"-",size:"-"}],total:600000,paymentStatus:"refunded",orderStatus:"cancelled",shippingAddress:"Jl. Gatot Subroto No. 10, Jakarta"},
+  ],
+
+  alumniCards: [
+    {id:1,alumniName:"Dr. Ahmad Fauzi, M.Kes",generation:"1998",cardId:"IKM-1998-0001",status:"active",issuedDate:"2024-03-15",expiryDate:"2027-03-15"},
+    {id:2,alumniName:"Siti Nurhaliza, S.T., M.T.",generation:"2002",cardId:"IKM-2002-0001",status:"active",issuedDate:"2024-03-15",expiryDate:"2027-03-15"},
+    {id:3,alumniName:"Budi Santoso, S.Pd.",generation:"2000",cardId:"IKM-2000-0001",status:"active",issuedDate:"2024-04-01",expiryDate:"2027-04-01"},
+    {id:4,alumniName:"Rina Wulandari, S.E., M.M.",generation:"2001",cardId:"IKM-2001-0001",status:"active",issuedDate:"2024-04-01",expiryDate:"2027-04-01"},
+    {id:5,alumniName:"Andi Prasetyo, S.Kom.",generation:"2004",cardId:"IKM-2004-0001",status:"active",issuedDate:"2024-05-10",expiryDate:"2027-05-10"},
+    {id:6,alumniName:"Dewi Kartika, S.Psi., M.Psi.",generation:"1999",cardId:"IKM-1999-0001",status:"expired",issuedDate:"2021-01-15",expiryDate:"2024-01-15"},
+    {id:7,alumniName:"Fajar Pratama, S.Kom.",generation:"2003",cardId:"IKM-2003-0001",status:"active",issuedDate:"2024-06-01",expiryDate:"2027-06-01"},
+    {id:8,alumniName:"Putri Anindhita, S.Ak.",generation:"2005",cardId:"IKM-2005-0001",status:"pending",issuedDate:"-",expiryDate:"-"},
+    {id:9,alumniName:"Hendra Wijaya, S.IP., M.A.",generation:"2001",cardId:"IKM-2001-0002",status:"active",issuedDate:"2024-04-15",expiryDate:"2027-04-15"},
+    {id:10,alumniName:"Rizky Aditya, S.T.",generation:"2006",cardId:"IKM-2006-0001",status:"rejected",issuedDate:"-",expiryDate:"-"},
+  ],
+
+  settings: {
+    organization: {
+      name: "IKAMUHA - Ikatan Keluarga Alumni SMA Muhammadiyah 2 Yogyakarta",
+      address: "Jl. Kapas No. 7, Semaki, Umbulharjo, Kota Yogyakarta, DIY",
+      phone: "(0274) 540937",
+      email: "alumni@smamda.sch.id",
+      website: "https://smamda.sch.id",
+      founded: "1950",
+      description: "Komunitas resmi alumni SMA Muhammadiyah 2 Yogyakarta untuk mempererat silaturahmi dan berkontribusi bagi almamater.",
+    },
+    socialMedia: {
+      facebook: "https://facebook.com/ikamuha",
+      instagram: "https://instagram.com/ikamuha",
+      youtube: "https://youtube.com/@ikamuha",
+      whatsapp: "0812-XXXX-XXXX",
+      twitter: "https://twitter.com/ikamuha",
+    },
+    admin: {
+      name: "Admin IKAMUHA",
+      email: "admin@ikamuha.id",
+      role: "Super Admin",
+      lastLogin: "2026-08-20 08:30 WIB",
+    },
+    notifications: {
+      emailOnNewAlumni: true,
+      emailOnNewOrder: true,
+      emailOnEventRegister: false,
+      weeklyReport: true,
+    },
+    security: {
+      twoFactorEnabled: false,
+      lastPasswordChange: "2026-06-15",
+      activeSessions: 2,
+    }
+  }
+};

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#047857">
+  <title>Pengurus - Admin IKAMUHA</title>
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            brand: { 50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',800:'#065f46',900:'#064e3b',950:'#022c22' },
+            gold: { 50:'#fffbeb',100:'#fef3c7',200:'#fde68a',300:'#fcd34d',400:'#fbbf24',500:'#f59e0b',600:'#d97706',700:'#b45309' },
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <div id="admin-layout" class="min-h-screen"></div>
+  <script src="../../assets/js/mock-data.js"></script>
+  <script src="../../assets/js/cart.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script src="../../assets/js/admin.js"></script>
+  <script>
+    let officialsCurrentPage = 1;
+    const officialsPerPage = 12;
+
+    function getFilteredOfficials() {
+      let data = [...ADMIN_DATA.officials];
+      const search = (document.getElementById('official-search')?.value || '').toLowerCase();
+      const periodFilter = document.getElementById('official-period-filter')?.value || '';
+      if (search) data = data.filter(o => o.name.toLowerCase().includes(search) || o.position.toLowerCase().includes(search));
+      if (periodFilter) data = data.filter(o => o.period === periodFilter);
+      const active = data.filter(o => o.status === 'active');
+      const inactive = data.filter(o => o.status !== 'active');
+      return [...active, ...inactive];
+    }
+
+    function renderOfficials() {
+      const data = getFilteredOfficials();
+      const container = document.getElementById('officials-container');
+      if (!data.length) {
+        container.innerHTML = `<div class="admin-empty col-span-full">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
+          <h3>Tidak ada data pengurus</h3>
+          <p>Silakan tambah pengurus atau ubah filter pencarian.</p>
+        </div>`;
+        return;
+      }
+      container.innerHTML = data.map(o => `
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-md transition-shadow">
+          <div class="p-5">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-14 h-14 rounded-full ${o.color} flex items-center justify-center text-white font-bold text-lg shrink-0">${o.avatar}</div>
+              <div class="min-w-0">
+                <h3 class="font-bold text-slate-900 truncate">${o.name}</h3>
+                <p class="text-sm text-brand-700 font-medium">${o.position}</p>
+              </div>
+            </div>
+            <div class="space-y-2 text-sm text-slate-600">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342"/></svg>
+                <span>Angkatan ${o.generation}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>
+                <span>Periode ${o.period}</span>
+              </div>
+            </div>
+            <div class="mt-3">${statusBadge(o.status)}</div>
+          </div>
+          <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center gap-2">
+            <button onclick="editOfficial(${o.id})" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"/></svg>
+              Edit
+            </button>
+            <button onclick="deleteOfficial(${o.id}, '${o.name.replace(/'/g,"\\'")}')" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-lg hover:bg-rose-100 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"/></svg>
+              Hapus
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function showOfficialForm(id) {
+      const official = id ? ADMIN_DATA.officials.find(o => o.id === id) : null;
+      const title = official ? 'Edit Pengurus' : 'Tambah Pengurus';
+      const body = `
+        <form id="official-form" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Nama Lengkap</label>
+            <input type="text" id="of-name" value="${official ? official.name : ''}" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="Masukkan nama lengkap">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Jabatan</label>
+            <input type="text" id="of-position" value="${official ? official.position : ''}" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="Contoh: Ketua Umum">
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Periode</label>
+              <select id="of-period" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                <option value="2024-2027" ${official && official.period === '2024-2027' ? 'selected' : ''}>2024-2027</option>
+                <option value="2020-2024" ${official && official.period === '2020-2024' ? 'selected' : ''}>2020-2024</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Angkatan</label>
+              <select id="of-generation" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                <option value="">Pilih Angkatan</option>
+                ${MOCK_DATA.generations.map(g => `<option value="${g}" ${official && official.generation === g ? 'selected' : ''}>${g}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Email</label>
+              <input type="email" id="of-email" value="${official ? official.email : ''}" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="email@contoh.com">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Telepon</label>
+              <input type="tel" id="of-phone" value="${official ? official.phone : ''}" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="08xx-xxxx-xxxx">
+            </div>
+          </div>
+        </form>`;
+      const footer = `
+        <button onclick="hideModal()" class="px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">Batal</button>
+        <button onclick="submitOfficial(${id || 'null'})" class="px-4 py-2.5 text-sm font-medium text-white bg-brand-700 hover:bg-brand-800 rounded-lg transition-colors">Simpan</button>`;
+      showModal(title, body, footer);
+    }
+
+    function submitOfficial(id) {
+      const name = document.getElementById('of-name').value.trim();
+      const position = document.getElementById('of-position').value.trim();
+      const period = document.getElementById('of-period').value;
+      const generation = document.getElementById('of-generation').value;
+      if (!name || !position) {
+        showAdminToast('Nama dan jabatan wajib diisi.', 'warning');
+        return;
+      }
+      hideModal();
+      showAdminToast(id ? `Pengurus "${name}" berhasil diperbarui. (Data Contoh)` : `Pengurus "${name}" berhasil ditambahkan. (Data Contoh)`, 'success');
+      renderOfficials();
+    }
+
+    function editOfficial(id) { showOfficialForm(id); }
+
+    function deleteOfficial(id, name) {
+      showConfirm('Hapus Pengurus', `Apakah Anda yakin ingin menghapus pengurus "<strong>${name}</strong>"?`, function() {
+        showAdminToast(`Pengurus "${name}" berhasil dihapus. (Data Contoh)`, 'success');
+      }, 'Ya, Hapus', 'danger');
+    }
+
+    function handleOfficialSearch() { officialsCurrentPage = 1; renderOfficials(); }
+
+    function showAddOfficial() { showOfficialForm(null); }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initAdminPage('officials', 'Pengurus', [{href:'officials.html', label:'Pengurus'}]);
+      document.getElementById('admin-content').innerHTML = `
+        <div class="mb-4 p-4 bg-amber-50 border border-amber-200 rounded-xl flex items-center gap-3">
+          <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/></svg>
+          <p class="text-sm font-medium text-amber-800">Data Contoh — Semua data di halaman ini adalah data simulasi untuk demonstrasi.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 w-full sm:w-auto">
+            <div class="relative w-full sm:w-72">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg>
+              <input type="text" id="official-search" placeholder="Cari nama atau jabatan..." class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" oninput="handleOfficialSearch()">
+            </div>
+            <select id="official-period-filter" class="w-full sm:w-48 px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" onchange="handleOfficialSearch()">
+              <option value="">Semua Periode</option>
+              <option value="2024-2027">2024-2027</option>
+              <option value="2020-2024">2020-2024</option>
+            </select>
+          </div>
+          <button onclick="showAddOfficial()" class="flex items-center gap-2 px-4 py-2.5 bg-brand-700 hover:bg-brand-800 text-white text-sm font-medium rounded-lg transition-colors shrink-0">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            Tambah Pengurus
+          </button>
+        </div>
+        <div id="officials-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      `;
+      renderOfficials();
+    });
+  </script>
+</body>
+</html>

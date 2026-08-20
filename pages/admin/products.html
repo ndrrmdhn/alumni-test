@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#047857">
+  <title>Produk - Admin IKAMUHA</title>
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            brand: { 50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',800:'#065f46',900:'#064e3b',950:'#022c22' },
+            gold: { 50:'#fffbeb',100:'#fef3c7',200:'#fde68a',300:'#fcd34d',400:'#fbbf24',500:'#f59e0b',600:'#d97706',700:'#b45309' },
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <div id="admin-layout" class="min-h-screen"></div>
+  <script src="../../assets/js/mock-data.js"></script>
+  <script src="../../assets/js/cart.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script src="../../assets/js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initAdminPage('admin-products', 'Produk', [{href:'products.html', label:'Produk'}]);
+
+      const allProducts = [...ADMIN_DATA.adminProducts];
+      const allCategories = ADMIN_DATA.productCategories;
+      const PER_PAGE = 6;
+      let state = { search:'', category:'', stockStatus:'', page:1 };
+
+      const gradients = ['from-brand-400 to-brand-600','from-sky-400 to-sky-600','from-violet-400 to-violet-600','from-amber-400 to-amber-600','from-rose-400 to-rose-600','from-teal-400 to-teal-600','from-indigo-400 to-indigo-600','from-pink-400 to-pink-600'];
+
+      function productGradient(id) {
+        return gradients[(id - 1) % gradients.length];
+      }
+
+      function stockBadge(status) {
+        if (status === 'out_of_stock') return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-700">Habis</span>';
+        if (status === 'low_stock') return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">Stok Rendah</span>';
+        return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">Tersedia</span>';
+      }
+
+      function getFiltered() {
+        return allProducts.filter(p => {
+          if (state.search && !p.name.toLowerCase().includes(state.search.toLowerCase())) return false;
+          if (state.category && p.category !== state.category) return false;
+          if (state.stockStatus && p.stockStatus !== state.stockStatus) return false;
+          return true;
+        });
+      }
+
+      function render() {
+        const filtered = getFiltered();
+        const totalPages = Math.ceil(filtered.length / PER_PAGE);
+        if (state.page > totalPages) state.page = 1;
+        const paged = filtered.slice((state.page - 1) * PER_PAGE, state.page * PER_PAGE);
+
+        let tableRows = '';
+        if (paged.length === 0) {
+          tableRows = '<tr><td colspan="7" class="text-center py-12 text-slate-500">Tidak ada produk ditemukan.</td></tr>';
+        } else {
+          tableRows = paged.map(p => {
+            const en = p.name.replace(/'/g, "\'");
+            return `<tr>
+              <td>
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-gradient-to-br ${productGradient(p.id)} flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/></svg>
+                  </div>
+                  <div>
+                    <span class="font-medium text-slate-900">${p.name}</span>
+                    ${p.badge ? `<span class="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-brand-100 text-brand-700">${p.badge}</span>` : ''}
+                  </div>
+                </div>
+              </td>
+              <td><span class="text-xs font-medium px-2 py-1 bg-slate-100 text-slate-600 rounded-full">${p.category}</span></td>
+              <td>
+                <div class="text-sm">
+                  <span class="font-semibold text-slate-900">${formatIDR(p.price)}</span>
+                  ${p.originalPrice && p.originalPrice !== p.price ? `<span class="block text-xs text-slate-400 line-through">${formatIDR(p.originalPrice)}</span>` : ''}
+                </div>
+              </td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-medium text-slate-800">${p.stock}</span>
+                  ${stockBadge(p.stockStatus)}
+                </div>
+              </td>
+              <td>${statusBadge(p.status)}</td>
+              <td class="text-sm text-slate-600">${p.sold}</td>
+              <td>
+                <div class="flex items-center gap-1">
+                  <button onclick="viewProduct(${p.id})" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-emerald-600 transition-colors" title="Lihat">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+                  </button>
+                  <button onclick="editProduct(${p.id})" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-amber-600 transition-colors" title="Edit">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"/></svg>
+                  </button>
+                  <button onclick="deleteProduct(${p.id}, '${en}')" class="p-1.5 rounded-lg hover:bg-rose-50 text-slate-500 hover:text-rose-600 transition-colors" title="Hapus">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"/></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>`;
+          }).join('');
+        }
+
+        document.getElementById('admin-content').innerHTML = `
+          <div class="mb-6 flex items-center gap-3 px-4 py-3 bg-amber-50 border border-amber-200 rounded-xl">
+            <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"/></svg>
+            <span class="text-sm font-medium text-amber-700">Data Contoh &#8212; Semua data di halaman ini adalah data contoh untuk keperluan prototipe.</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 w-full sm:w-auto">
+              <div class="relative w-full sm:w-64">
+                <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg>
+                <input type="text" id="search-input" placeholder="Cari produk..." class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" oninput="handleFilter()">
+              </div>
+              <select id="filter-category" class="w-full sm:w-40 px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" onchange="handleFilter()">
+                <option value="">Semua Kategori</option>
+                <option value="Apparel">Apparel</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Souvenir">Souvenir</option>
+              </select>
+              <select id="filter-stock" class="w-full sm:w-40 px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" onchange="handleFilter()">
+                <option value="">Semua Stok</option>
+                <option value="available">Tersedia</option>
+                <option value="low_stock">Stok Rendah</option>
+                <option value="out_of_stock">Habis</option>
+              </select>
+            </div>
+            <button onclick="showProductForm(null)" class="flex items-center gap-2 px-4 py-2.5 bg-brand-700 hover:bg-brand-800 text-white text-sm font-medium rounded-lg transition-colors shrink-0">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+              Tambah Produk
+            </button>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200">
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Produk</th>
+                    <th>Kategori</th>
+                    <th>Harga</th>
+                    <th>Stok</th>
+                    <th>Status</th>
+                    <th>Terjual</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="products-table-body">${tableRows}</tbody>
+              </table>
+            </div>
+            <div id="products-pagination">${renderAdminPagination(state.page, totalPages, 'goPage')}</div>
+          </div>
+        `;
+      }
+
+      window.goPage = (p) => { state.page = p; render(); window.scrollTo({top:100,behavior:'smooth'}); };
+
+      window.handleFilter = () => {
+        state.search = document.getElementById('search-input').value;
+        state.category = document.getElementById('filter-category').value;
+        state.stockStatus = document.getElementById('filter-stock').value;
+        state.page = 1;
+        render();
+      };
+
+      window.viewProduct = (id) => {
+        const p = allProducts.find(x => x.id === id);
+        if (!p) return;
+        const grad = productGradient(p.id);
+        const body = `
+          <div class="space-y-4">
+            <div class="w-full h-40 rounded-xl bg-gradient-to-br ${grad} flex items-center justify-center">
+              <svg class="w-16 h-16 text-white/40" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/></svg>
+            </div>
+            <div class="flex items-center gap-2">
+              <h4 class="text-lg font-bold text-slate-900">${p.name}</h4>
+              ${p.badge ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-brand-100 text-brand-700">${p.badge}</span>` : ''}
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <div><span class="text-slate-500">Kategori</span><p class="font-medium text-slate-800">${p.category}</p></div>
+              <div><span class="text-slate-500">Status</span><p>${statusBadge(p.status)}</p></div>
+              <div><span class="text-slate-500">Harga</span><p class="font-semibold text-brand-700">${formatIDR(p.price)}</p></div>
+              <div><span class="text-slate-500">Harga Asli</span><p class="font-medium text-slate-800">${p.originalPrice ? formatIDR(p.originalPrice) : '-'}</p></div>
+              <div><span class="text-slate-500">Stok</span><p class="font-medium text-slate-800">${p.stock} unit ${stockBadge(p.stockStatus)}</p></div>
+              <div><span class="text-slate-500">Terjual</span><p class="font-medium text-slate-800">${p.sold} unit</p></div>
+            </div>
+          </div>`;
+        showModal('Detail Produk', body, `<button onclick="hideModal()" class="px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">Tutup</button>`, 'lg');
+      };
+
+      window.editProduct = (id) => { showProductForm(id); };
+
+      window.showProductForm = (id) => {
+        const p = id ? allProducts.find(x => x.id === id) : null;
+        const title = p ? 'Edit Produk' : 'Tambah Produk';
+        const catOpts = allCategories.map(c => `<option value="${c.name}" ${p && p.category === c.name ? 'selected' : ''}>${c.name}</option>`).join('');
+
+        const body = `
+          <form id="product-form" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Nama Produk</label>
+              <input type="text" id="pf-name" value="${p ? p.name : ''}" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="Nama produk">
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Kategori</label>
+                <select id="pf-category" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                  ${catOpts}
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Status</label>
+                <select id="pf-status" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                  <option value="published" ${p && p.status === 'published' ? 'selected' : ''}>Dipublikasikan</option>
+                  <option value="draft" ${p && p.status === 'draft' ? 'selected' : ''}>Draft</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Harga (Rp)</label>
+                <input type="number" id="pf-price" value="${p ? p.price : ''}" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="0">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Harga Asli (Rp)</label>
+                <input type="number" id="pf-original-price" value="${p && p.originalPrice ? p.originalPrice : ''}" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="Kosongkan jika tidak ada">
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Stok</label>
+              <input type="number" id="pf-stock" value="${p ? p.stock : ''}" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="0">
+            </div>
+          </form>`;
+
+        const footer = `
+          <button onclick="hideModal()" class="px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">Batal</button>
+          <button onclick="submitProduct(${id || 'null'})" class="px-4 py-2.5 text-sm font-medium text-white bg-brand-700 hover:bg-brand-800 rounded-lg transition-colors">Simpan</button>`;
+        showModal(title, body, footer, 'lg');
+      };
+
+      window.submitProduct = (id) => {
+        const name = document.getElementById('pf-name').value.trim();
+        if (!name) { showAdminToast('Nama produk wajib diisi.', 'warning'); return; }
+        hideModal();
+        showAdminToast(id ? `Produk "${name}" berhasil diperbarui. (Data Contoh)` : `Produk "${name}" berhasil ditambahkan. (Data Contoh)`, 'success');
+        render();
+      };
+
+      window.deleteProduct = (id, name) => {
+        showConfirm('Hapus Produk', `Apakah Anda yakin ingin menghapus produk "<strong>${name}</strong>"?`, function() {
+          showAdminToast(`Produk "${name}" berhasil dihapus. (Data Contoh)`, 'success');
+        }, 'Ya, Hapus', 'danger');
+      };
+
+      render();
+    });
+  </script>
+</body>
+</html>
