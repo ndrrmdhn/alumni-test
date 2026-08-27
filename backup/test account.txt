@@ -1,0 +1,7 @@
+Alumni:
+email: alumni@demo.test
+password: demo
+
+Admin:
+email: admin@demo.test
+password: demo

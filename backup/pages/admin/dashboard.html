@@ -54,6 +54,19 @@
           <span class="text-sm font-medium text-amber-700">Data Contoh &#8212; Semua data di halaman ini adalah data contoh untuk keperluan prototipe.</span>
         </div>
 
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Ringkasan Hari Ini</h2>
+            <p class="text-sm text-slate-500 mt-1">Overview aktivitas platform Alumni SMAMDA</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="showAdminToast('Laporan diunduh (Mock)')" class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+              Ekspor Laporan
+            </button>
+          </div>
+        </div>
+
         <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5 mb-6">
           <div class="stat-card">
             <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center shrink-0">
@@ -181,6 +194,36 @@
                 </tbody>
               </table>
             </div>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <h3 class="text-base font-bold text-slate-900 mb-4">Aksi Cepat</h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <a href="alumni-pending.html" class="flex items-center gap-3 p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-300 hover:bg-emerald-50 transition-colors">
+              <div class="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+              </div>
+              <div><p class="text-sm font-semibold text-slate-900">Verifikasi Alumni</p><p class="text-xs text-slate-500">${stats.pendingVerification} menunggu</p></div>
+            </a>
+            <a href="events.html" class="flex items-center gap-3 p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-300 hover:bg-emerald-50 transition-colors">
+              <div class="w-10 h-10 bg-sky-100 rounded-xl flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-sky-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+              </div>
+              <div><p class="text-sm font-semibold text-slate-900">Buat Event</p><p class="text-xs text-slate-500">Event baru</p></div>
+            </a>
+            <a href="products.html" class="flex items-center gap-3 p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-300 hover:bg-emerald-50 transition-colors">
+              <div class="w-10 h-10 bg-violet-100 rounded-xl flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-violet-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+              </div>
+              <div><p class="text-sm font-semibold text-slate-900">Tambah Produk</p><p class="text-xs text-slate-500">Produk baru</p></div>
+            </a>
+            <a href="news.html" class="flex items-center gap-3 p-4 bg-white border border-slate-200 rounded-xl hover:border-emerald-300 hover:bg-emerald-50 transition-colors">
+              <div class="w-10 h-10 bg-rose-100 rounded-xl flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-rose-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+              </div>
+              <div><p class="text-sm font-semibold text-slate-900">Tulis Berita</p><p class="text-xs text-slate-500">Artikel baru</p></div>
+            </a>
           </div>
         </div>
       `;

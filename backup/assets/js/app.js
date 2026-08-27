@@ -1,6 +1,59 @@
+const MOCK_USERS = [
+  { email: 'alumni@demo.test', password: 'demo', name: 'Ahmad Fauzi', role: 'alumni', generation: 2018, profession: 'Software Engineer', city: 'Yogyakarta' },
+  { email: 'admin@demo.test', password: 'demo', name: 'Administrator', role: 'admin' },
+];
+
 function getBasePath() {
   const path = window.location.pathname;
+  if (path.includes('/pages/alumni/')) return '../../';
   return path.includes('/pages/') ? '../' : '';
+}
+
+function getCurrentUser() {
+  try {
+    return JSON.parse(localStorage.getItem('smamda_user') || 'null');
+  } catch { return null; }
+}
+
+function getCurrentRole() {
+  const user = getCurrentUser();
+  return user ? user.role : null;
+}
+
+function isAdmin() { return getCurrentRole() === 'admin'; }
+function isAlumni() { return getCurrentRole() === 'alumni'; }
+function isLoggedIn() { return getCurrentUser() !== null; }
+
+function loginAs(email, password) {
+  const user = MOCK_USERS.find(u => u.email === email && u.password === password);
+  if (!user) return null;
+  const session = { email: user.email, name: user.name, role: user.role, generation: user.generation, profession: user.profession, city: user.city };
+  localStorage.setItem('smamda_user', JSON.stringify(session));
+  return session;
+}
+
+function registerAs(data) {
+  const session = { email: data.email, name: data.fullname, role: 'alumni', generation: data.generation, profession: data.profession, city: data.city };
+  localStorage.setItem('smamda_user', JSON.stringify(session));
+  return session;
+}
+
+function logout() {
+  localStorage.removeItem('smamda_user');
+}
+
+function redirectByRole() {
+  const role = getCurrentRole();
+  const base = getBasePath();
+  if (role === 'admin') window.location.href = base + 'pages/admin/dashboard.html';
+  else if (role === 'alumni') window.location.href = base + 'pages/alumni/dashboard.html';
+  else window.location.href = base + 'index.html';
+}
+
+function requireRole(role) {
+  const current = getCurrentRole();
+  if (current !== role) { redirectByRole(); return false; }
+  return true;
 }
 
 function initNavbar() {
@@ -66,6 +119,54 @@ function renderNavbar(activePage) {
     return `<a href="${href}" class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium ${active ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600 hover:bg-slate-50'} rounded-xl transition-colors">${l.label}</a>`;
   }).join('');
   const cartCount = typeof Cart !== 'undefined' ? Cart.getCount() : 0;
+  const user = getCurrentUser();
+  const userInitials = user ? user.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2) : '';
+  const dashboardHref = user ? (user.role === 'admin' ? base + 'pages/admin/dashboard.html' : base + 'pages/alumni/dashboard.html') : '';
+
+  let authHTML = '';
+  if (user) {
+    authHTML = `
+      <div class="relative" id="user-menu-wrap">
+        <button id="user-menu-btn" class="flex items-center gap-2 px-2 py-1.5 rounded-xl hover:bg-slate-50 transition-colors">
+          <div class="w-8 h-8 bg-emerald-600 rounded-full flex items-center justify-center text-white text-xs font-bold">${userInitials}</div>
+          <span class="text-sm font-medium text-slate-700 hidden xl:block">${user.name}</span>
+          <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+        </button>
+        <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-xl border border-slate-200 shadow-lg z-50 py-2">
+          <div class="px-4 py-2 border-b border-slate-100">
+            <p class="text-sm font-semibold text-slate-900">${user.name}</p>
+            <p class="text-xs text-slate-500">${user.email}</p>
+          </div>
+          <a href="${dashboardHref}" class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"/></svg>
+            Dashboard
+          </a>
+          <button onclick="logout(); window.location.href='${base}index.html'" class="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-rose-600 hover:bg-rose-50 transition-colors">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"/></svg>
+            Keluar
+          </button>
+        </div>
+      </div>`;
+  } else {
+    authHTML = `
+      <a href="${base}pages/login.html" class="text-sm font-medium text-slate-600 hover:text-slate-900 px-3 py-2 rounded-lg hover:bg-slate-50 transition-colors">Masuk</a>
+      <a href="${base}pages/register.html" class="btn-primary btn-sm">Daftar Alumni</a>`;
+  }
+
+  const mobileAuthHTML = user
+    ? `<div class="p-4 border-t border-slate-100 space-y-3">
+        <div class="flex items-center gap-3 px-4 py-3 bg-slate-50 rounded-xl">
+          <div class="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center text-white text-sm font-bold">${userInitials}</div>
+          <div><p class="text-sm font-semibold text-slate-900">${user.name}</p><p class="text-xs text-slate-500">${user.role === 'admin' ? 'Administrator' : 'Alumni'}</p></div>
+        </div>
+        <a href="${dashboardHref}" class="btn-secondary w-full text-center text-sm">Dashboard</a>
+        <button onclick="logout(); window.location.href='${base}index.html'" class="btn-secondary w-full text-center text-sm text-rose-600">Keluar</button>
+      </div>`
+    : `<div class="p-4 border-t border-slate-100 space-y-3">
+        <a href="${base}pages/cart.html" class="btn-secondary w-full text-center text-sm">Keranjang <span class="ml-1 bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full text-xs font-bold">${cartCount}</span></a>
+        <a href="${base}pages/login.html" class="btn-secondary w-full text-center text-sm">Masuk</a>
+        <a href="${base}pages/register.html" class="btn-primary w-full text-center text-sm">Daftar Alumni</a>
+      </div>`;
 
   const html = `
   <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
@@ -86,8 +187,7 @@ function renderNavbar(activePage) {
             <svg class="w-5 h-5 text-slate-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/></svg>
             <span data-cart-count class="absolute -top-0.5 -right-0.5 w-5 h-5 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center ${cartCount > 0 ? '' : 'hidden'}">${cartCount}</span>
           </a>
-          <a href="${base}pages/login.html" class="text-sm font-medium text-slate-600 hover:text-slate-900 px-3 py-2 rounded-lg hover:bg-slate-50 transition-colors">Masuk</a>
-          <a href="${base}pages/register.html" class="btn-primary btn-sm">Daftar Alumni</a>
+          ${authHTML}
         </div>
         <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-slate-100 transition-colors" aria-label="Buka menu">
           <svg class="w-6 h-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
@@ -106,15 +206,20 @@ function renderNavbar(activePage) {
         </button>
       </div>
       <div class="p-4 space-y-1">${mobileLinks}</div>
-      <div class="p-4 border-t border-slate-100 space-y-3">
-        <a href="${base}pages/cart.html" class="btn-secondary w-full text-center text-sm">Keranjang <span class="ml-1 bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full text-xs font-bold">${cartCount}</span></a>
-        <a href="${base}pages/login.html" class="btn-secondary w-full text-center text-sm">Masuk</a>
-        <a href="${base}pages/register.html" class="btn-primary w-full text-center text-sm">Daftar Alumni</a>
-      </div>
+      ${mobileAuthHTML}
     </div>
   </nav>`;
   document.body.insertAdjacentHTML('afterbegin', html);
   initNavbar();
+
+  if (user) {
+    const btn = document.getElementById('user-menu-btn');
+    const dd = document.getElementById('user-dropdown');
+    if (btn && dd) {
+      btn.addEventListener('click', (e) => { e.stopPropagation(); dd.classList.toggle('hidden'); });
+      document.addEventListener('click', () => dd.classList.add('hidden'));
+    }
+  }
 }
 
 function renderFooter() {

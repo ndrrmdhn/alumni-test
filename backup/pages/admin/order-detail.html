@@ -32,7 +32,7 @@
   <script src="../../assets/js/admin.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      initAdminPage('order-detail', 'Detail Pesanan', [{href:'orders.html', label:'Pesanan'}, {label:'Detail Pesanan'}]);
+      initAdminPage('orders', 'Detail Pesanan', [{href:'orders.html', label:'Pesanan'}, {label:'Detail Pesanan'}]);
 
       const order = ADMIN_DATA.adminOrders[0];
       const fmtDate = (d) => new Date(d).toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });

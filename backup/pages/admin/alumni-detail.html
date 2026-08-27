@@ -32,7 +32,7 @@
   <script src="../../assets/js/admin.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      initAdminPage('alumni-detail', 'Detail Alumni', [{href:'alumni.html', label:'Alumni'}, {label:'Detail Alumni'}]);
+      initAdminPage('alumni', 'Detail Alumni', [{href:'alumni.html', label:'Alumni'}, {label:'Detail Alumni'}]);
 
       const allAlumni = ADMIN_DATA.adminAlumni;
       const urlId = new URLSearchParams(window.location.search).get('id');
